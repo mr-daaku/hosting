@@ -36,3 +36,5 @@ Aur Appearance balance ke niche do. Aur product page me Buy Button ke left side 
 Aur jab product details page me jab user product details dekhne ke liye niche kare to image dhire dhire chhota hoke gayab ho jaye aur fir niche details karne par images aa jaye.
 
 Aur product create me long details me Markdown aur html aur text sab allow ho.
+
+pura banao aur mobile aur pc view dono ko dekho aur accha sa banao pura app aur kuch nahi chhutna chahiye, aur pahle tum gole banao fir ek ek karke fix/add karo aur test karo. aur kuch nahi matlab kuch nahi chhuntna chahiye, isliye tum pura banane ke bad fir se prompt dekh lena, fir koi bacha hua kam ho to banao aur fir add/fix karo.
