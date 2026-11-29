@@ -1,0 +1,38 @@
+Jab user url se app open hota hai to product ke back button par click karne par home page par back nahi hota hai, fix karo aur ye sabhi page me lagao taki agle bar se problem nahi aaye user ko.
+
+Product ke image left right swap karne par bhi left right ka image aaye aur <> button bhi kam kare.
+
+Product ke image ke left aur right dono bagal me white colour ka border hota hai, me janta hun ki wo image ke wo White hissa image ke chauarai ke kam hone ke bajah se aata hai, par me chahta hun ki wo nahi dikhe, jitna bada image ho wahi dikhe. Aur jab images ko light mode me full screen karta hai to image ke bahar halki white aata hai, me chatta hun tab bhi white nahi walki black hi rahe wahan. Aur yahi problem custom app button aur banner image me bhi hai isliye tum dark ya light dono mode me halki black hi rakho. Aur product details page me back button, details text aur share button top par fix rakho aur Pill-shaped Bottom Navigation jesa fix rakho. Aur sabhi page me jahan back ya koi aur button ho wahan top par fixed do aur design same ho.
+
+Aur payment page me bhi qr me white aa raha ha background me, aur problem ye hai ki accha se QR scan nahi ho raha hai, isliye tum use bhi fix karo aur qr code andar white nahi aana chahiye. Aur QR me amount ke sath qr banao jese ye bnb 0.005 ka amount hai bnbchain:0x1f20eb36a47f0db1a6356ae70ad24b8bcffd4167?amount=0.005 aur bnb usdt ka 1 USDT ka ye hai - bnbchain:0x1f20eb36a47f0db1a6356ae70ad24b8bcffd4167?token=0x55d398326f99059ff775485246999027b3197955&amount=1
+
+App me ye sab lagao aur jahan jarurat ho wahan most karke lagao -
+
+https://i.postimg.cc/0Npky33F/Screenshot-20261129-174519.jpg
+
+https://i.postimg.cc/25CJnKyP/Screenshot-20261129-174628.jpg https://i.postimg.cc/wB9PDGMZ/Screenshot-20261129-174643.jpg https://i.postimg.cc/vZrkgs8F/Screenshot-20261129-174648.jpg
+https://i.postimg.cc/L8twYp4F/Screenshot-20261129-174657.jpg https://i.postimg.cc/YC6ZGHrV/Screenshot-20261129-174704.jpg https://i.postimg.cc/sgYqQrfR/Screenshot-20261129-174711.jpg
+https://i.postimg.cc/3xXV4T8f/Screenshot-20261129-174717.jpg
+
+Aur refund policy me ye rakho, agar app ban jaye aur aap cancel kar de to aapko $ ya inr refund nahi hoga, quki team ka time aur mahnet kharab hoga aur ye aapko loss hoga.
+
+App ko aur premium dikhane ke liye ye sab add karo-
+
+1. Squash and strech
+2. Anticipation (win - up)
+3. Staging the focus
+4. Pose to pose
+5. Follow - through
+6. Slow in, slow out
+7. Moving in arcs
+8. Secondary action
+9. Snappy timing
+10. Exaggerated feedback
+
+Tum hamare app ka promotional banner images banao aur mujhe do, taki me use kahi publish karte time dal sakun, aur premium promotional banner dena.
+
+Aur Appearance balance ke niche do. Aur product page me Buy Button ke left side me ek favourite (♥️) button do aur dusre gajah se hata do.
+
+Aur jab product details page me jab user product details dekhne ke liye niche kare to image dhire dhire chhota hoke gayab ho jaye aur fir niche details karne par images aa jaye.
+
+Aur product create me long details me Markdown aur html aur text sab allow ho.
