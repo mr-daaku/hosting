@@ -191,3 +191,9 @@ product details page me desktop view me, 2 side rakho left side me sirf images j
 aur check out page (payment page se pahle wala) me bhi 2 hissa ho, left me products images hoga aur right me name, promo, payment method etc hoga.
 
 aur notifications aur profie button top-right me se hata do, aur search bar top - right me sirf home page me rahega aur dusre page me se hata do. 
+
+product ka price payment/checkout me frentend me nahi walki backend/databse me rakho taki koi price kam karke buy na kar le.
+
+profile button sabse niche do desktop mode me aur wo bottom me fix hoga.
+
+legal page 1 December 2026 ke acoding badlo, quki new wala dpdp act aa gaya hai, mujhse legal case ho sakta hai isliye tum abhi latest wala dpdp act ka lagao.
