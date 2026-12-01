@@ -188,4 +188,6 @@ product details page me desktop view me, 2 side rakho left side me sirf images j
  ---------------
 | cancle | other payment method |
  -------------------------------
+aur check out page (payment page se pahle wala) me bhi 2 hissa ho, left me products images hoga aur right me name, promo, payment method etc hoga.
+
 aur notifications aur profie button top-right me se hata do, aur search bar top - right me sirf home page me rahega aur dusre page me se hata do. 
