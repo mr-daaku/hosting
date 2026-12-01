@@ -1,0 +1,13 @@
+ye kamjoris dekha gaya hai fix karo-
+
+⚠️ Problems / Kamzoriyan (fix karne layak)
+1. CSP mein script-src 'unsafe-inline' — sabse badi kamzori. Inline scripts allow hone se XSS protection kaafi weak ho jata hai. Lovable ke default se aata hai, lekin agar CSP remove kar sako to better.
+2. HSTS mein preload directive missing — header sirf max-age=31536000; includeSubDomains hai. preload add karo aur hstspreload.org par submit karo.
+3. /.well-known/security.txt nahi hai (404) — security researchers ko aapko report karne ka official tareeka nahi milta. Ye add karna chahiye.
+4. x-deployment-id header leak ho raha hai — internal deployment ID (psr2.4437c536-...) publicly visible hai. Minor info disclosure, Cloudflare/Lovable level par disable karna best rahega.
+5. frame-ancestors mein kaafi zyada domains allowed hain (*.lovable.app, web.telegram.org, etc.) — clickjacking surface badhta hai. Agar aapki site ko in platforms par embed nahi karna, to ye list chhoti karo.
+6. /admin route public 200 return karta hai — ye sirf client-side SPA route hai (koi server-side admin panel nahi), lekin check karo ki Supabase par Row Level Security (RLS) enabled hai aur admin API endpoints bina auth ke accessible nahi hain. Main bahar se backend test nahi kar paya (credentials nahi the), ye tumhe verify karna hai.
+7. Security.txt ke saath-sath X-XSS-Protection header absent — ye header deprecated hai, isliye ye actually theek hai, sirf jaan ke liye likha.
+🔒 Overall Rating: Good (7.5/10)
+Basic security strong hai — headers, TLS, secrets sab control mein hain. Major active vulnerability nahi mili. Primary improvements: unsafe-inline hatao, HSTS preload add karo, security.txt banao, aur Supabase RLS verify karo.
+
