@@ -196,4 +196,6 @@ product ka price payment/checkout me frentend me nahi walki backend/databse me r
 
 profile button sabse niche do desktop mode me aur wo bottom me fix hoga.
 
+profile, refer, notification aur Orders page ko accha se design karo please, aur beautifull hona chahiye, ye sab sirf desktop view ke liye do, mobile view ko kuch nahi karo. 
+
 legal page 1 December 2026 ke acoding badlo, quki new wala dpdp act aa gaya hai, mujhse legal case ho sakta hai isliye tum abhi latest wala dpdp act ka lagao.
