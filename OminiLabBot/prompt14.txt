@@ -181,4 +181,11 @@ Cross-Origin-Opener-Policy	same-origin-allow-popups
 
 aur hamere website ko sirf B grade que mila aur score 10 me se sirf 7.5, ise incrise karo aur 10 on 10 karo.
 
+product details page me desktop view me, 2 side rakho left side me sirf images jo fix hoga aur wo uper niche nahi hoga, aur roght side me details hoga pura details na ki see more button ke sath, aur uske niche me fix button hoga buy now ka jo sirf right side me hi hoga sirf (abhi jahan hai wese hi rahe par left me nahi sirf right me). aur payment page me (desktop me) bhi 2 side hoga, ek side jisme QR aur uske niche chain name + chain logo + coin logo, aur right side me top par kuch details (jo note ho) aur uske niche address aur uske niche check deposit button aur uske niche change + cancle payment ka button jo accha sa colour aur design me ho jese-
+
+ ----------------
+| check payment |
+ ---------------
+| cancle | other payment method |
+ -------------------------------
 aur notifications aur profie button top-right me se hata do, aur search bar top - right me sirf home page me rahega aur dusre page me se hata do. 
