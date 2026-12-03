@@ -229,3 +229,5 @@ App ke profile page ke sabse niche me app ka version do aur har bar app ka versi
 Aur apk app jab load hoga hai to yesa boring lagta hai, tum accha sa prompt do taki wo accha sa loading page de. https://i.postimg.cc/T24smCm2/Screenshot-20261203-132104.jpg
 
 Aur claudflare tunnes lagao joki tumne pichle wala prompt me bole kam nahi kiye the, tum pura kam ka summary har bar banaya karo aur fir ek ek karke system design karo fir banao aur fir test karo fir done karo. isme kuch me already hone ke bad bhi add karne bol diya hunga tum wo ignore kar dena.
+
+pura kam ka list banao aur ek ek karke pura banao aur banane ke bad verify karo aur kuch kam chhutna nahi chahiye, isliye pura banane ke bad pura prompt fir se verify karo okey.
