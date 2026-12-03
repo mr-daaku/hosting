@@ -201,3 +201,31 @@ profile, refer, notification aur Orders page ko accha se design karo please, aur
 legal page 1 December 2026 ke acoding badlo, quki new wala dpdp act aa gaya hai, mujhse legal case ho sakta hai isliye tum abhi latest wala dpdp act ka lagao.
 
 telegram ho ya browser ya app me login/signup time me claudeflare Turnstile lagao jisse bot account aage nahi ja payega. aur mene CLAUDFLARE_SITE_KEY me site key aur CLAUDFLARE_SITE_SECRET me mene secret add kar diya hai tum lagao.
+
+Image jab select karta hun aur upload karta hun to error aata hai admin panel ke create/edit product me, jabki pahle thik tha, kya supabase ka free me ye band ho gaya ya koi error hai fix karo aur thik karo, aur product me images url aur upload dono ka dono option do. Image upload sabhi me fail ho raha hai fix karo.
+
+Aur multiple categories me product ko add kar sakun.
+
+USDT (app balance) withdrawal ka option hatao.
+
+Aur jab user share button par click karta hai to uper black in white colour aa jata hai jisme white jyada dikhta hai (dark mode me) wo fix karo aur usme black jyada dikhna chahiye jese lite mode me dikhta hai wesa. Ye problem bahut gajah tha jo tumne fix Kiya aur kuch gajah par abhi bhi hai to fix karo
+
+Jab user buy kar le aur delevery bhi ho jaye to user review me star rate kar sake, aur rate app me dikhe.
+
+Jab admin product create kare to admin delevery type select kare, ek manual jo abhi hai aur dusra instant. Instant me admin ko file/zip dena pade aur purchase ke bad instant delevery wala product direct user ko zip/file de dega aur agar manual hoga to same isi tarah chalega jese abhi chal raha hai.
+
+Deposit method me xRocket open bhi add karo aur api me XROCKET_API me dal diya hai aur tum usme yesa karna - pahle check create (value price jitna), aur user pay button par click karenge aur check link par jayega aur pay karega aur hamara webhook url https://ominilab.lovable.app/checkout-receved/deposit-verify par call karega aur verify ke bad payment received aur user ka order placed ya delevery okay 👍. Svg internet se lo.
+
+Aur profile page ke sbse niche me ek download app ka button do jispe click karne par ye url open ho aur yahan se user apk download karke install kar sake url - https://github.com/mr-daaku/hosting/releases/download/Apk/OminiLab.apk
+
+App category me script, website, ai, api etc jese popular category add karo bahut sara.
+
+Aur refer page me refer link 2 tarah ke do, ek bot ka aur ek website ka, aur website ke link se app bhi kam karega.
+
+Aur broadcast me me chahta hun ki jab me kisi user ko app se message bhejun to user ko mobile me notification aaye aur jab me bot me bhejun to bot message kare aur website/app (email ke liye) ke liye me email pe bhejunga jo me apne local PC se bhejunga. Isliye tum bot aur phone (jo sayad app ke download hone ke bajah se jayega wo wala.) aur ye sab free me hona chahiye koi api nahi. Aur me buttons, images etc jo ho sake wo sab add kar sakun aur jo jo hona chahiye sab add kar do aur test bhi karo, agar app me update chahiye to new prompt do Jo me dusre app ko deke update karwa sakun.
+
+App ke profile page ke sabse niche me app ka version do aur har bar app ka version badhate jana jese abhi mano 1.1.0 hai to agle bar 1.1.1 hoga fir agla update me 1.1.2 yese badhte jayega.
+
+Aur apk app jab load hoga hai to yesa boring lagta hai, tum accha sa prompt do taki wo accha sa loading page de. https://i.postimg.cc/T24smCm2/Screenshot-20261203-132104.jpg
+
+Aur claudflare tunnes lagao joki tumne pichle wala prompt me bole kam nahi kiye the, tum pura kam ka summary har bar banaya karo aur fir ek ek karke system design karo fir banao aur fir test karo fir done karo. isme kuch me already hone ke bad bhi add karne bol diya hunga tum wo ignore kar dena.
