@@ -1,0 +1,294 @@
+mene bola tha product details page aur check out page me left aur right hiss uper niche yani move nahi hona chahiye fix rakho, fix karo. aur desktop banner me screen ke 50% me hi que dikha raha hai sare banners use mene bola accha se design karo aur agar aadhe me hoga to aadhe ke hissa khali hoga aur accha nahi lagega isliye tum wahan bhi banners do aur 3-4 banners hona chahiye jitna accha lega, aur tum accha se dekh ke banao please.
+
+aur payment qr code yese design ka karo aur https://i.postimg.cc/yYJwBHHx/Screenshot-2026-12-03-193252.png aur ek download button do aur ek share qr button jispe click karne par telegram me post style (bot token se) aur yese dusre me photo (qr code) ke sath jayega. aur user qr download kar sake.
+
+aur favorite page desktop mode me bhi wese hi dikhe jese home aur explore me hota hai 5x unlimited, jo ki abhi 2x me hai.
+
+xrocket payment me ke pay url do jise user copy kar sakega copy button se. aur har ek buttons par click karne par waiting cursor aa jaye taki user bar bar click na kar sake aur jonse button par clickk kare uss button par app logo ka loading animation aaye jab tak ki secuss na ho paye aur loading pages me bhi ye logo animation aaye.
+
+aur website ko search me lane ke liye ye sab add karo aur jo jo text se search kar sakta hai user aur mere contant ko search karne par mere website aaye top par isliye tum pura website me yesa tags, descaption etc sab kuch add karo aur most ye sab add karo - 
+
+# TASK: Implement Complete AI Discoverability, LLM SEO, AEO, GEO & Search Engine Indexing System
+
+Act as a Senior Technical SEO Engineer, AI Search Optimization Specialist, and Full-Stack Developer.
+
+Your task is to implement a complete AI-readable and search-engine-friendly infrastructure throughout my existing website.
+
+**PRIMARY OBJECTIVE:**
+
+Make my website discoverable, readable, understandable, and accurately referenceable by:
+
+- ChatGPT / OpenAI
+- Google Gemini
+- Claude / Anthropic
+- Perplexity AI
+- Microsoft Copilot / Bing
+- Google Search
+- Bing Search
+- Other compatible AI search engines and web crawlers.
+
+Do not just provide recommendations. Inspect my complete existing codebase and implement everything directly.
+
+## 1. Complete Website Content Discovery
+
+First, inspect the entire website.
+
+Discover:
+- All public pages and routes.
+- Homepage content.
+- About page.
+- Contact information.
+- Products and services.
+- Features and functionality.
+- Pricing and plans.
+- FAQs.
+- Documentation.
+- Blog posts and articles.
+- Public resources.
+- Important internal links.
+- Relevant images and their descriptions.
+
+Extract all publicly available, meaningful website information.
+
+Do not arbitrarily limit extracted content to 1000 words.
+
+## 2. Create llms.txt
+
+Create a properly formatted `/llms.txt` file in the website root.
+
+It must contain:
+
+- Website name.
+- Official website URL.
+- Website description.
+- Main purpose.
+- Company/project information, if available.
+- All major features.
+- Products and services.
+- Important pages.
+- Documentation links.
+- Contact and support links.
+- Relevant navigation.
+- Links to additional AI-readable resources.
+
+Make it detailed and informative.
+
+## 3. Create llms-full.txt
+
+Create `/llms-full.txt`.
+
+IMPORTANT: This is the comprehensive AI-readable knowledge file.
+
+Minimum target: 1000+ words, but do not stop at 1000 words.
+
+Include ALL relevant publicly available website information.
+
+Organize the information into clear sections:
+
+1. Website Overview
+2. About the Project
+3. Mission and Purpose
+4. Features and Functionality
+5. Products and Services
+6. Detailed Product Information
+7. Pricing and Subscription Plans
+8. How the Website Works
+9. User Guide
+10. Frequently Asked Questions
+11. Documentation
+12. Security Information
+13. Supported Platforms
+14. Important URLs
+15. Contact Information
+16. Terms and Conditions
+17. Privacy Policy
+18. Latest Public Updates
+
+Use actual information extracted from the codebase.
+
+Never invent features, prices, statistics, partnerships, company details, or contact information.
+
+If information is unavailable, clearly mark it as unavailable.
+
+Keep the content updated whenever relevant website information changes.
+
+## 4. AI Crawler Configuration
+
+Inspect and configure `/robots.txt`.
+
+Allow legitimate search engine and AI crawlers to access publicly available content.
+
+Add appropriate rules for supported crawlers, including:
+
+- GPTBot
+- OAI-SearchBot
+- ClaudeBot
+- Claude-SearchBot
+- PerplexityBot
+- Googlebot
+- Bingbot
+
+Do not block essential public pages or CSS/JS resources required for rendering.
+
+Do not expose private APIs, admin routes, user information, credentials, or private database content.
+
+Do not assume that allowing a crawler guarantees indexing or citation.
+
+## 5. Create XML Sitemap
+
+Generate `/sitemap.xml`.
+
+Include all canonical, publicly accessible pages.
+
+Requirements:
+- Correct canonical URLs.
+- Valid XML.
+- Appropriate last modification dates.
+- No duplicate URLs.
+- No private/admin pages.
+- No broken URLs.
+
+If the website has many dynamic pages, generate the sitemap dynamically.
+
+Add sitemap references to robots.txt.
+
+## 6. Structured Data (JSON-LD)
+
+Implement appropriate Schema.org structured data.
+
+Use relevant schemas such as:
+
+- Organization
+- WebSite
+- WebPage
+- SoftwareApplication
+- Product
+- Service
+- Article
+- FAQPage (only when applicable and compliant with Google's guidelines)
+- BreadcrumbList
+
+Use only verified information.
+
+Avoid duplicate or contradictory structured data.
+
+## 7. SEO Metadata
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Twitter Card metadata.
+- Appropriate heading hierarchy.
+- Image alt attributes.
+- Semantic HTML.
+- Internal linking.
+- Proper language metadata.
+
+Every important public page should have meaningful metadata.
+
+## 8. Additional AI Resources
+
+Create the following where appropriate:
+
+- `/ai.txt`
+- `/feed.xml` or `/rss.xml`
+- `/humans.txt`
+- `/site.webmanifest`
+
+Create an AI-friendly website information page if useful.
+
+Ensure that all generated files are accessible through their actual public URLs.
+
+## 9. Content Accuracy and Security
+
+Critical requirements:
+
+- Never expose API keys.
+- Never expose environment variables.
+- Never expose private database records.
+- Never expose user accounts or personal information.
+- Never expose admin dashboard content.
+- Never publish internal source code or secrets.
+- Never generate fake website information.
+- Only publish information intended to be publicly accessible.
+
+## 10. Automatic Updates
+
+Where technically possible, implement an automated generation process.
+
+When new public pages, products, articles, or features are added, update:
+
+- llms.txt
+- llms-full.txt
+- sitemap.xml
+- Structured data
+- Relevant metadata
+
+Avoid manually maintained duplicate content.
+
+## 11. Search Engine Verification
+
+Prepare the website for:
+
+- Google Search Console.
+- Bing Webmaster Tools.
+- Google indexing.
+- Bing indexing.
+- Supported AI search crawlers.
+
+Do not claim that indexing or AI citations are guaranteed.
+
+## 12. Technical Implementation
+
+Before changing anything:
+
+1. Inspect the existing framework and architecture.
+2. Identify the website's domain and routing structure.
+3. Understand the current SEO implementation.
+4. Avoid breaking existing functionality.
+5. Reuse the existing project architecture.
+6. Implement production-ready code.
+7. Test all generated files.
+
+Do not unnecessarily change the website's UI or design.
+
+## 13. Final Testing
+
+After implementation, verify these URLs:
+
+- https://YOURDOMAIN.com/robots.txt
+- https://YOURDOMAIN.com/sitemap.xml
+- https://YOURDOMAIN.com/llms.txt
+- https://YOURDOMAIN.com/llms-full.txt
+- https://YOURDOMAIN.com/ai.txt
+
+Check that:
+
+- All files return HTTP 200.
+- XML is valid.
+- Text files are readable.
+- URLs are correct.
+- Sitemap contains all eligible public pages.
+- No sensitive information is exposed.
+- No existing website functionality is broken.
+
+## FINAL DELIVERABLE
+
+Implement the complete system in my existing project.
+
+Provide a final report containing:
+
+1. All created files.
+2. All modified files.
+3. Public URLs.
+4. Total number of indexed-ready public URLs in sitemap.
+5. Total word count of llms-full.txt.
+6. AI crawler configuration status.
+7. Structured data validation status.
+8. Sitemap validation status.
+9. Remaining manual configuration steps.
+
+IMPORTANT: Do not stop after creating basic SEO files. Complete the entire implementation and verify it before declaring the task finished.
