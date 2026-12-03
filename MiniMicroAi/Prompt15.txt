@@ -1,0 +1,5 @@
+https://i.postimg.cc/NFJyS8fn/Screenshot-20261203-112814.jpg https://i.postimg.cc/TwQh5jmj/Screenshot-20261203-112719.jpg 
+
+ye dono error que aa raha hai, native withdrawal ko allow karo aur dusre wallet ka secret ka bhi withdrawal rakho aur fee usi wallet ke index 0 se jaye, aur scan + withdrawal me pahle scan ho milne par withdrawal karo secuss hone par aage badho aur fir use withdrawal karo aur ye abhi tum pura karo tum hi terminal se.
+
+aur sare chain ka withdrawal/scan add karo please, chahe usme api hi que na lage.
