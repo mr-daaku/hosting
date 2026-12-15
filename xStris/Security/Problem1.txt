@@ -1,0 +1,120 @@
+=== TELEGRAM-SPECIFIC ===
+1. Problem: Fake user (koi aur ka user ID bhej ke impersonate karna)
+   Solution: Frontend se aaya user ID kabhi trust mat karo. Backend pe initData ko bot token se HMAC verify karo, uske baad hi user ID lo.
+
+2. Problem: initData replay (purana initData chura ke dobara use)
+   Solution: auth_date check karo (max 5-60 min), verify ke baad apna short-lived session token (JWT) do.
+
+3. Problem: Bot token leak
+   Solution: Token sirf server .env me rakho, GitHub/frontend me kabhi nahi. Leak ho to BotFather se turant revoke karo.
+
+4. Problem: Fake webhook requests
+   Solution: setWebhook me secret_token lagao, header verify karo, random webhook path rakho, sirf HTTPS.
+
+5. Problem: Clone/fake bot se phishing
+   Solution: Bot username verified rakho, users ko official link do, bot kabhi seed phrase/private key na maange (ye bol ke announce bhi karo).
+
+6. Problem: startapp / deep link parameter injection
+   Solution: Har parameter validate + sanitize karo, direct DB query me kabhi mat daalo.
+
+=== WALLET / CRYPTO ===
+7. Problem: Private key chori
+   Solution: Plain text me kabhi nahi. KMS/HSM ya MPC use karo. Signing ek alag isolated service me karo, main API se alag.
+
+8. Problem: Hot wallet drain
+   Solution: Hot wallet me sirf thoda fund (daily need jitna), baaki cold wallet / multisig me.
+
+9. Problem: Double withdrawal (race condition)
+   Solution: DB transaction + row lock, ledger system, har withdrawal pe idempotency key.
+
+10. Problem: Fake deposit / chain reorg
+   Solution: Tx hash on-chain verify karo, required confirmations tak wait, same tx hash dobara credit mat karo (unique constraint).
+
+11. Problem: Fake token deposit (same naam ka scam token)
+   Solution: Token contract address whitelist karo, naam/symbol pe trust mat karo.
+
+12. Problem: Deposit address reuse / mix-up
+   Solution: HD wallet se har user ko unique address, memo/tag use ho to strictly match karo.
+
+13. Problem: Withdrawal address change attack / address poisoning
+   Solution: Naye address pe 24h delay, address whitelist, full address dikhao (sirf first/last 4 nahi), confirmation + 2FA.
+
+14. Problem: Account takeover ke baad withdrawal
+   Solution: Withdrawal pe extra PIN/2FA/passcode, naye device pe cooldown, email/Telegram alert.
+
+15. Problem: Bade withdrawals ka fraud
+   Solution: Limit per tx / per day, threshold ke upar manual review.
+
+16. Problem: Price manipulation (swap/convert feature me)
+   Solution: Multiple price sources ka average, slippage limit, quote 10-30 sec me expire.
+
+17. Problem: Gas/fee drain attack
+   Solution: Fee cap lagao, user se fee kaato, spam transactions rate limit karo.
+
+18. Problem: Wrong network deposit (user ne galat chain pe bheja)
+   Solution: UI me clear warning, supported networks dikhao, recovery policy pehle se likho.
+
+=== BACKEND / API ===
+19. Problem: IDOR (user A user B ka data/wallet dekh le)
+   Solution: Har request pe check: "ye resource isi user ka hai?" ID se access kabhi bina ownership check ke nahi.
+
+20. Problem: SQL injection
+   Solution: ORM ya parameterized queries, raw string concat nahi.
+
+21. Problem: Bots / API spam / brute force
+   Solution: Rate limit (per user + per IP), Cloudflare, captcha sensitive actions pe.
+
+22. Problem: API request replay
+   Solution: Nonce/timestamp + idempotency key har financial request pe.
+
+23. Problem: Secrets frontend JS me
+   Solution: Mini app me koi key/secret nahi. Frontend pe jo hai sab public samjho.
+
+24. Problem: XSS in mini app
+   Solution: User input escape karo, CSP header lagao, dangerouslySetInnerHTML jaisi cheezein avoid.
+
+25. Problem: Session/JWT chori
+   Solution: Short expiry (15 min) + refresh token, logout pe revoke, HTTPS only.
+
+26. Problem: Referral/airdrop abuse (multi-account farming)
+   Solution: Limits, cooldown, anti-sybil checks, suspicious pattern pe auto-flag.
+
+27. Problem: Race condition in bonuses/rewards
+   Solution: Atomic DB operations, unique constraint (ek user ek reward).
+
+=== SERVER / INFRA ===
+28. Problem: Server hack
+   Solution: SSH key only (password off), firewall, non-root user, auto security updates, DB public internet pe expose mat karo.
+
+29. Problem: DDoS
+   Solution: Cloudflare/WAF, rate limiting, auto-scaling.
+
+30. Problem: Dependency / supply chain attack
+   Solution: Lockfile, version pin, npm audit/Dependabot, unknown packages mat daalo.
+
+31. Problem: Logs me keys/sensitive data
+   Solution: Logs me kabhi private key, token, seed nahi. Redact karo.
+
+32. Problem: Admin panel hack
+   Solution: Alag domain, 2FA, IP allowlist, strong role-based access.
+
+33. Problem: Insider / ek developer ke paas sab access
+   Solution: Least privilege, multisig for treasury, audit logs, key ka access 2+ logon ke beech split.
+
+34. Problem: Data loss / backup chori
+   Solution: Encrypted backups, alag location, restore test karte raho.
+
+=== MONITORING / EMERGENCY ===
+35. Problem: Attack ka pata der se chale
+   Solution: Alerts: abnormal withdrawals, hot wallet balance drop, failed login spike. Telegram pe khud ko alert bhejo.
+
+36. Problem: Attack ho gaya, ab kya karein
+   Solution: Kill switch banao (withdrawals pause), incident plan pehle se ready, keys rotate karne ka process.
+
+37. Problem: Smart contract bug (agar contract use kar rahe ho)
+   Solution: Audit karwao, testnet pe test, upgrade/pause mechanism, bug bounty.
+
+=== LAUNCH SE PEHLE ===
+38. Security audit / pentest karwao (kam se kam external ek baar).
+39. Chhote amount se beta launch karo, deposit cap lagao.
+40. Legal check: custodial wallet pe KYC/AML/VDA rules lag sakte hain (India me bhi), pehle confirm kar lo.
