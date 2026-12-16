@@ -1,0 +1,3 @@
+app open nahi ho raha hai, tum fix karo, sayad database replay nahi de raha hai, tum rotete karo, backup ke sath.
+
+aur tum kon kon se tool use kar sakte ho mujhe list do, aur language sab kuch do please.
