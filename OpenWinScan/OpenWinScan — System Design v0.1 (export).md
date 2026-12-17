@@ -366,3 +366,5 @@ openwinscan/
 **Sabse kamzor hissa:** native coin detection aur RPC pe bharosa. Native ke liye provider push ya reconciliation chahiye. RPC trust ke liye 2+ providers aur bade amounts par cross-check. Ye dono Section 4 aur 8 mein hain, par v0.1 mein native sirf `/verify` + optional push hoga.
 
 **Agla step:** `apps/core` ka poora code (scanner, router, outbox, API, migrations, tests). Pehle wala `server.mjs` prototype usi mein merge ho jayega.
+
+note: isme mobile error type ja sakta hai use ignore kar do, tum prompt padho aur banao ek bar me.
