@@ -1,0 +1,2125 @@
+MODEL PREFERENCE: anthropic/claude-fable-5-1
+
+If available, use anthropic/claude-fable-5-1 for this
+entire development iteration.
+
+Otherwise use the strongest available coding model.
+
+============================================================
+              XSTRIS DEVELOPMENT CONTINUATION
+                         PROMPT 2
+============================================================
+
+PROJECT: xStris
+CURRENT REPORTED VERSION: v0.1.0
+TARGET VERSION: v0.1.1
+
+COMPANY / PRODUCT DISPLAY NAME: xStris
+APPLICATION NAME: xStris
+BOT USERNAME: @xStrisBot
+CHANNEL: https://t.me/xStris
+ADMIN TELEGRAM ID: 7206619137
+
+MAIN APPLICATION:
+https://xstris.com
+
+IMAGE APPLICATION:
+https://image.xstris.com
+
+LEGAL APPLICATION:
+https://legal.xstris.com
+
+============================================================
+01. IMPORTANT CONTINUATION INSTRUCTIONS
+============================================================
+
+This is a continuation of the existing xStris application.
+
+Do not create a fresh application.
+Do not replace the current architecture unnecessarily.
+Do not delete completed features.
+Do not reset financial database tables.
+Do not regenerate existing production credentials.
+Do not discard existing database migrations.
+Do not replace functional features with visual mockups.
+
+Read the original master prompt, PROJECT_RULES.md,
+existing implementation files and database migrations.
+
+Both the original master prompt and this continuation
+document are permanent project requirements.
+
+The current development report indicates that the
+following have been implemented:
+
+- Home
+- Market
+- Swap interface
+- Buy interface
+- xStris Rewards
+- Send
+- Receive
+- Deposit interface
+- Withdrawal interface
+- Cheque
+- Invoice
+- Giveaway
+- Activity
+- Settings
+- Dark and light themes
+- Internal financial operations
+- Daily check-in
+- 27 reported passing tests
+
+Inspect and verify these implementations.
+
+Continue from the current state rather than rebuilding
+completed modules.
+
+Your previous response identified numerous incomplete
+features.
+
+This iteration must focus on implementing those missing
+features instead of writing another general development
+plan.
+
+Create or update:
+
+IMPLEMENTATION_STATUS.md
+PROJECT_RULES.md
+CHANGELOG.md
+CONFIGURATION_STATUS.md
+SECURITY_REVIEW.md
+TEST_REPORT.md
+DEPLOYMENT.md
+WEBHOOKS.md
+
+Track each task using:
+
+[ ] NOT STARTED
+[~] IN PROGRESS
+[x] IMPLEMENTED AND VERIFIED
+[!] BLOCKED
+[-] DISABLED UNTIL CONFIGURED
+
+Always distinguish implementation from verification.
+
+Do not ask questions that have already been answered.
+
+For unavailable credentials, complete the corresponding
+adapter, validation, interface, tests and configuration
+documentation wherever possible.
+
+Continue all unrelated development when any external
+integration is unavailable.
+
+============================================================
+02. VERSION MANAGEMENT
+============================================================
+
+Implement this development iteration as v0.1.1.
+
+Current version:
+v0.1.0
+
+Next completed release:
+v0.1.1
+
+Future completed updates:
+
+v0.1.2
+v0.1.3
+v0.1.4
+v0.1.5
+
+Maintain a consistent version across:
+
+- VERSION
+- package.json
+- Application settings
+- Desktop admin application
+- CHANGELOG.md
+- Release artifacts
+
+Add a reusable version update script.
+
+Do not increment the version for every individual
+internal code edit.
+
+Increment after a completed development iteration.
+
+Preserve all previous version history.
+
+============================================================
+03. FIRST PRIORITY: REMOVE UNSAFE PRODUCTION TEST ACCESS
+============================================================
+
+The current application reportedly contains:
+
+- Test user 1
+- Test user 2
+- Test user 3
+- Test user 4
+- Add test funds
+
+These features are permitted ONLY in isolated development
+and testing environments.
+
+Implement strict separation between:
+
+DEVELOPMENT
+STAGING
+PRODUCTION
+
+Requirements:
+
+- Production must never expose test-user login.
+- Production must never expose Add Test Funds.
+- Test balances must never enter production ledgers.
+- Test authentication endpoints must be absent or
+  independently disabled in production.
+- Do not rely only on hidden UI elements.
+- Enforce restrictions in backend functions.
+- Use isolated test databases or test projects.
+- Prevent test accounts from operating with real assets.
+- Do not permit client-controlled environment selection.
+- Disable all debug panels in production builds.
+- Ensure application builds fail when unsafe production
+  configuration is detected.
+
+Inspect whether the existing application uses email
+authentication.
+
+xStris primarily requires Telegram authentication.
+
+Remove unnecessary public email registration and login
+flows unless they are explicitly needed for a separate,
+approved purpose.
+
+Never use email sign-in as an automatic administrative
+authentication mechanism.
+
+Add automated tests verifying production cannot obtain
+test balances or bypass Telegram authentication.
+
+============================================================
+04. COMPLETE TELEGRAM MINI APP AUTHENTICATION
+============================================================
+
+Implement and verify Telegram Mini App authentication.
+
+Use:
+
+TELEGRAM_BOT_TOKEN
+TELEGRAM_WEBHOOK_SECRET
+
+The bot token is already configured as a backend secret.
+
+Never request the user to paste the value into chat.
+
+Authentication flow:
+
+Telegram Mini App
+       |
+Raw Telegram initData
+       |
+Backend Verification
+       |
+Verified Telegram Identity
+       |
+Atomic Account Initialization
+       |
+Authenticated Session
+       |
+Wallet Dashboard
+
+Requirements:
+
+1. Verify raw initData on the server.
+2. Validate authentication freshness.
+3. Validate provider signatures using maintained libraries.
+4. Prevent authentication replay.
+5. Never trust a client-supplied Telegram ID.
+6. Never rely on initDataUnsafe for authorization.
+7. Create a short-lived authenticated session.
+8. Support session rotation and revocation.
+9. Restrict user queries to authorized records.
+10. Bind financial operations to the verified identity.
+
+If using Supabase Auth, implement a supported and
+verified Telegram authentication bridge.
+
+If using custom application sessions, do not assume
+auth.uid() contains the Telegram identity.
+
+Use a consistent server-side authorization architecture.
+
+Verify that a user cannot become another user by changing
+a request parameter.
+
+FIRST LOGIN:
+
+Automatically create:
+
+- Internal UUID
+- Telegram ID
+- xStris public ID
+- Wallet index
+- Telegram username
+- First name
+- Last name
+- Preferred language
+- User profile
+- Security configuration
+- Registration date
+- Account status
+- User preferences
+
+Do not create duplicate records if the bot and Mini App
+are opened simultaneously.
+
+Support Telegram theme synchronization, viewport changes,
+safe areas, BackButton and correct Mini App initialization.
+
+Normal browser visitors without Telegram authentication
+must receive an appropriate Open in Telegram screen,
+not unrestricted wallet access.
+
+============================================================
+05. COMPLETE TELEGRAM BOT AND WEBHOOK
+============================================================
+
+The Telegram bot must be functional independently of
+whether the Mini App's frontend is publicly deployed.
+
+Webhook registration requires a deployed backend endpoint.
+
+Do not incorrectly assume that frontend publication is
+required to deploy the bot webhook.
+
+Implement:
+
+/start
+/app
+/help
+/support
+/channel
+/security
+/settings
+
+Default start message:
+
+Welcome to xStris
+
+Manage your digital assets, send payments and access
+your wallet directly from Telegram.
+
+Buttons:
+
+Open xStris
+Official Channel
+Help and Support
+Security
+
+Mini App URL:
+https://xstris.com
+
+Official channel:
+https://t.me/xStris
+
+Direct wallet commands inside Telegram chat should
+initially return Coming Soon.
+
+No emojis anywhere in bot messages.
+
+Create webhook endpoint:
+
+<ACTUAL_PROJECT_URL>/functions/v1/telegram-webhook
+
+Requirements:
+
+- Verify Telegram webhook secret header.
+- Validate Telegram update structure.
+- Deduplicate update_id.
+- Restrict request size.
+- Support webhook retries.
+- Process expensive operations asynchronously.
+- Prevent duplicate financial notifications.
+- Escape user-controlled Telegram message content.
+
+Create an authenticated operator-only webhook setup
+procedure.
+
+Use Telegram setWebhook through a trusted backend
+configuration procedure.
+
+Do not expose a public endpoint that can reconfigure
+the bot webhook.
+
+Do not expose bot token values.
+
+Provide:
+
+- Exact webhook URL.
+- Webhook deployment status.
+- Registration status.
+- getWebhookInfo verification procedure.
+- Pending update count.
+- Last error details with sensitive information removed.
+
+If webhook registration cannot be completed by the
+development environment, generate the exact operator
+setup procedure.
+
+Do not claim registration succeeded without confirmation.
+
+============================================================
+06. COMPLETE WALLET INDEX AND XPUB ADDRESS GENERATION
+============================================================
+
+Inspect the current wallet account database implementation.
+
+Every user must have a permanent unique wallet_index.
+
+Use PostgreSQL sequences or identity allocation.
+
+Example:
+
+User 1 -> wallet_index 1
+User 2 -> wallet_index 2
+User 3 -> wallet_index 3
+
+Sequence gaps are allowed.
+
+Duplicate allocations are never allowed.
+
+Never generate indexes using MAX(index)+1.
+
+Do not permit users or normal administrators to edit
+wallet_index.
+
+Implement:
+
+wallet_accounts
+deposit_addresses
+address_allocations
+wallet_key_versions
+
+Use configured extended public keys:
+
+EVM_ACCOUNT_XPUB
+TRON_ACCOUNT_XPUB
+BTC_LEGACY_XPUB
+
+Expected EVM path:
+
+m/44'/60'/0'/0/{wallet_index}
+
+Expected TRON path:
+
+m/44'/195'/0'/0/{wallet_index}
+
+Expected Bitcoin Legacy path:
+
+m/44'/0'/0'/0/{wallet_index}
+
+These paths must be checked against actual account
+key configuration before deployment.
+
+Requirements:
+
+- Use compatible maintained HD wallet libraries.
+- Validate extended public keys.
+- Validate network-specific address encoding.
+- Derive from public keys only.
+- Never derive or export private keys.
+- Never return XPUB values to the frontend.
+- Use deterministic address derivation.
+- Store permanent mappings.
+- Prevent address reassignment.
+- Protect against concurrent generation.
+- Use unique address constraints.
+- Store account key version identifiers.
+- Preserve old deposit mappings during key rotation.
+
+Existing EVM configuration may support equivalent
+addresses across Ethereum, BSC and Base.
+
+Do not combine balances or deposit records across networks.
+
+SOL_PUBLIC_KEY:
+
+Treat as a single public address.
+
+Do not derive arbitrary child wallets from this key.
+
+Implement a separate Solana provisioning adapter, but
+keep deposits disabled until safe attribution and recovery
+are configured.
+
+TON:
+
+Implement the TON deposit routing interface.
+
+TON_CENTER_API is an RPC credential and not a wallet key.
+
+Never invent a TON receiving address.
+
+Never expose customer mainnet deposit addresses until
+ownership, recovery and sweeping have been successfully
+verified.
+
+Use test fixtures or testnet credentials for automatic
+integration tests.
+
+============================================================
+07. NODEREAL BLOCKCHAIN SCANNER IMPLEMENTATION
+============================================================
+
+This is a major missing feature.
+
+Implement a functional blockchain adapter architecture.
+
+Inspect the project owner's reference files:
+
+https://github.com/mr-daaku/hosting/tree/main/xStris/scan
+
+https://github.com/mr-daaku/hosting/blob/main/xStris/scan/evm-scan.mjs
+
+The user reports that the existing scanner can retrieve
+transaction history by blockchain address.
+
+Inspect the actual API calls and provider capabilities.
+
+Do not invent NodeReal methods.
+
+Do not assume all EVM networks are supported.
+
+Implement these modules:
+
+blockchain/
+|
+|-- interfaces/
+|   |-- blockchain-provider.ts
+|   |-- transaction-history.ts
+|   |-- deposit-event.ts
+|   |-- normalization.ts
+|
+|-- providers/
+|   |-- nodereal/
+|   |   |-- client.ts
+|   |   |-- capabilities.ts
+|   |   |-- rpc.ts
+|   |   |-- history.ts
+|   |   |-- receipts.ts
+|   |
+|   |-- toncenter/
+|   |   |-- client.ts
+|   |   |-- transactions.ts
+|   |   |-- jettons.ts
+|   |
+|   |-- solana/
+|   |-- tron/
+|   |-- bitcoin/
+|
+|-- scanner/
+|   |-- scheduler.ts
+|   |-- cursor.ts
+|   |-- checkpoint.ts
+|   |-- confirmations.ts
+|   |-- deduplication.ts
+|   |-- reconciliation.ts
+|   |-- reorganization.ts
+|
+|-- services/
+|   |-- deposit-verification.ts
+|   |-- deposit-credit.ts
+|   |-- network-health.ts
+
+Support:
+
+- Native EVM transfers
+- Approved ERC20 tokens
+- Approved BEP20 tokens
+- Address transaction history when supported
+- Block range event scanning when supported
+- Transaction receipt verification
+- Chain ID verification
+- Persistent pagination cursors
+- Network-specific confirmation requirements
+- Bounded scanning jobs
+- Automatic restart from checkpoints
+- Reconciliation
+- Removed or reorganized blockchain events
+- Provider failover within authorized limits
+
+NodeReal configuration may use:
+
+NODEREAL_API_KEY_01
+NODEREAL_API_KEY_02
+NODEREAL_API_KEY_03
+
+Or actual configured authenticated RPC URLs.
+
+Do not require duplicate configuration methods.
+
+Create a configuration adapter supporting network-specific
+endpoints without exposing credentials to frontend clients.
+
+If credentials are unavailable, complete the implementation
+using isolated fixtures and provider contract tests.
+
+Mark real-provider tests NOT RUN.
+
+SCANNER PERFORMANCE:
+
+Do not create one permanently running process for every user.
+
+Do not periodically query every wallet balance unnecessarily.
+
+Implement bounded scanning batches.
+
+Support priority scanning for recently active deposit
+addresses without permanently neglecting older addresses.
+
+Use durable checkpoints.
+
+Use database leases to prevent duplicate scanner jobs.
+
+Respect provider quotas and published limits.
+
+Use authorized credential redundancy only.
+
+Do not bypass provider limits by cycling credentials.
+
+============================================================
+08. AUTOMATIC DEPOSIT VERIFICATION
+============================================================
+
+Implement the complete deposit state machine:
+
+DETECTED
+VALIDATING
+UNCONFIRMED
+CONFIRMING
+CONFIRMED
+CREDIT_PENDING
+CREDITED
+REJECTED
+REORG_REVIEW
+RECONCILIATION_REQUIRED
+
+Deposit processing must verify:
+
+- Network
+- Native/token asset type
+- Approved token contract
+- Transaction success
+- Destination address ownership
+- Incoming transfer amount
+- Asset decimals
+- Unique transfer identity
+- Required confirmations
+- Canonical blockchain state
+
+EVM token event uniqueness:
+
+network_id + transaction_hash + log_index
+
+Native transfer identity must distinguish independent
+supported transfer events.
+
+Do not credit an entire transaction multiple times when
+a transaction contains multiple transfer events.
+
+Complete deposit credit and ledger posting atomically.
+
+Send a notification after the committed financial operation.
+
+Never credit a deposit from a frontend-submitted
+transaction hash alone.
+
+Add a user-facing deposit screen containing:
+
+- Asset selector
+- Network selector
+- Receiving address
+- QR code
+- Copy address
+- Share address
+- Minimum deposit
+- Confirmation policy
+- Supported assets warning
+- Pending deposits
+- Deposit history
+- Refresh status
+- Network maintenance status
+
+Only show active receiving addresses when the corresponding
+network and custody configuration are verified.
+
+============================================================
+09. ASSET MANIFESTS AND CONTRACT VERIFICATION
+============================================================
+
+Complete the coin-listed configuration folder.
+
+coin-listed/
+|
+|-- bnb.json
+|-- ethereum.json
+|-- base.json
+|-- gram.json
+|-- solana.json
+|-- bitcoin.json
+|-- tron.json
+|-- ton.json
+|-- schema.json
+|-- README.md
+
+Requested networks:
+
+BNB SMART CHAIN
+- BNB
+- USDT
+- USDC
+
+ETHEREUM
+- ETH
+- USDT
+- USDC
+
+BASE
+- ETH
+- USDC
+
+GRAM
+- GRAM
+- USDT
+- USDC
+
+SOLANA
+- SOL
+- USDT
+
+BITCOIN
+- BTC
+
+TRON
+- TRX
+- USDT
+
+TON
+- TON
+- USDT
+- USDC
+
+Research publicly documented official issuer and network
+sources for appropriate token identities when network
+access is available.
+
+Do not ask the user to manually provide public information
+that can be independently verified.
+
+For every token record include:
+
+- Network
+- Token name
+- Symbol
+- Contract, mint or Jetton master
+- Decimals
+- Token standard
+- Native or bridged status
+- Official verification source URL
+- Verification date
+- Enabled status
+- Deposit eligibility
+- Withdrawal eligibility
+
+Do not fabricate contract addresses.
+
+Do not enable a token based on its name or symbol.
+
+If issuer support cannot be verified, leave it disabled
+and document the reason.
+
+Keep GRAM disabled until its actual network identity is
+confirmed.
+
+Do not assume that GRAM is TON.
+
+============================================================
+10. WITHDRAWAL REVIEW IMPLEMENTATION
+============================================================
+
+Complete the withdrawal workflow using a sandbox
+signer interface.
+
+The real-money switch remains OFF.
+
+The current $1 manual-review rule must be tested even
+when production withdrawals are disabled.
+
+Implement separate environment controls for:
+
+Withdrawal UI enabled
+Sandbox withdrawal enabled
+Production withdrawal enabled
+Secure signer configured
+
+All withdrawals greater than $1 USD equivalent must
+require administrator approval.
+
+Test these exact boundary conditions:
+
+$0.01
+$0.50
+$0.99
+$1.00
+$1.01
+$2.00
+$10.00
+$100.00
+
+Also test:
+
+- Multiple smaller withdrawals
+- Cumulative review threshold
+- Missing price
+- Stale price
+- Insufficient available balance
+- Incorrect decimal calculations
+- Insufficient network fee
+- Frozen user
+- New destination
+- Repeated withdrawal request
+- Withdrawal cancellation
+- Administrator rejection
+- Unknown provider response
+
+Show withdrawal request details:
+
+- Asset
+- Network
+- Destination
+- Amount
+- USD equivalent
+- Fee
+- Final received amount
+- Review requirement
+- Expected state
+
+After confirmation:
+
+- Reserve user funds atomically.
+- Create immutable withdrawal details.
+- Apply risk checks.
+- Route to review when required.
+- Notify administrator.
+- Preserve reservation until valid resolution.
+
+Do not allow withdrawal destination or amount modification
+after confirmation.
+
+Do not allow an administrator approval to execute an
+unrelated financial request.
+
+The sandbox signer must be isolated and explicitly labeled.
+
+Never return a fictional production transaction hash.
+
+The existing WALLET_PAY_SHEED secret must not be used.
+
+Implement a secure signer adapter interface without
+embedding mnemonic-based production signing.
+
+============================================================
+11. TON INTEGRATION
+============================================================
+
+Use existing configuration:
+
+TON_CENTER_API
+
+Review this reference:
+
+https://github.com/mr-daaku/hosting/blob/main/OminiAiBot/ton-pay.mjs
+
+Inspect the supported transaction format, TON SDK,
+network compatibility and provider authentication.
+
+Do not copy unsafe signing or secret-handling patterns.
+
+Implement:
+
+- TON network adapter
+- TON address validation
+- TON transaction history
+- TON native transfer identification
+- Jetton master verification
+- Jetton transfer verification
+- Message reference handling
+- Transaction deduplication
+- Network-specific finality confirmation
+- Fee estimation interface
+- TON withdrawal signer interface
+
+Create expected webhook endpoint:
+
+<ACTUAL_PROJECT_URL>/functions/v1/ton-webhook
+
+Only activate it if the selected provider supports the
+appropriate webhook mechanism.
+
+Otherwise use scheduled transaction scanning.
+
+Provide the actual deployment URL after implementation.
+
+Do not assume Toncenter credentials provide wallet
+ownership or transaction signing capability.
+
+============================================================
+12. CLOUDFLARE D1 IMPLEMENTATION
+============================================================
+
+The following credentials are already configured:
+
+CLOUDFLARE_ACCOUNT_ID
+CLOUDFLARE_D1_DATABASE_ID
+CLOUDFLARE_API_TOKEN
+
+Complete the D1 backend integration.
+
+Create:
+
+infrastructure/cloudflare/d1/
+|
+|-- migrations/
+|   |-- 0001_settings.sql
+|   |-- 0002_preferences.sql
+|   |-- 0003_announcements.sql
+|   |-- 0004_templates.sql
+|
+|-- client.ts
+|-- schema.ts
+|-- repository.ts
+|-- health-check.ts
+|-- README.md
+
+Use D1 for:
+
+- Admin dashboard preferences
+- Display settings
+- Theme configuration
+- Public announcements
+- Broadcast templates
+- Nonfinancial metadata
+- Public application configuration drafts
+- Public maintenance notices
+
+Do not store authoritative financial information in D1.
+
+Do not store:
+
+- User balances
+- Ledger records
+- Withdrawal authorizations
+- Private keys
+- Wallet seeds
+- Admin authentication secrets
+- Active security-critical signing decisions
+
+Use a trusted backend client.
+
+Do not expose Cloudflare API tokens to frontend or
+desktop application code.
+
+Use parameterized D1 queries.
+
+Validate configuration schema.
+
+Support optimistic configuration versioning.
+
+Provide safe handling for:
+
+- D1 unavailable
+- Invalid API token
+- Timeout
+- Incorrect database ID
+- Concurrent configuration updates
+
+Only perform authorized, non-destructive connectivity
+checks against existing infrastructure.
+
+Prepare migrations for operator-reviewed deployment.
+
+Never reset an existing D1 database.
+
+============================================================
+13. CLOUDFLARE TURNSTILE IMPLEMENTATION
+============================================================
+
+Existing configuration:
+
+TURNSTILE_SECRET_KEY
+TURNSTILE_SITE_KEY
+
+Complete Cloudflare Turnstile integration.
+
+Use the public site key in browser configuration.
+
+Use the secret key exclusively for backend verification.
+
+Implement:
+
+- Server-side Siteverify validation
+- Expected hostname verification
+- Expected action verification
+- Single-use token handling
+- Expired challenge handling
+- Retry interface
+- Suspicious activity challenges
+- Accessible error states
+- Development environment handling
+
+Use adaptive challenges where appropriate.
+
+Do not unnecessarily challenge every Telegram Mini App
+interaction.
+
+Do not apply browser-only challenges to Telegram bot
+webhooks or blockchain provider callbacks.
+
+Do not let a passed challenge replace Telegram authentication,
+user authorization or transaction validation.
+
+============================================================
+14. SEPARATE STATIC FRONTEND APPLICATIONS
+============================================================
+
+Currently the image and legal websites are reportedly
+implemented inside the main app as /image and /legal.
+
+This does not satisfy the project architecture.
+
+Convert them into independent build targets.
+
+Required applications:
+
+apps/mini-app
+apps/image-site
+apps/legal-site
+apps/admin-desktop
+
+If the current Lovable environment requires the main
+frontend files to remain at the repository root, retain
+that structure and create separate independent subprojects
+for image, legal and Windows admin applications.
+
+Do not break the existing working frontend.
+
+Create root build scripts:
+
+npm run build:main
+npm run build:image
+npm run build:legal
+npm run build:all
+npm run package:static
+
+Each website must build independently.
+
+Expected output:
+
+artifacts/
+|
+|-- main/
+|   |-- index.html
+|   |-- assets/
+|   |-- _headers
+|   |-- _redirects
+|
+|-- image/
+|   |-- index.html
+|   |-- assets/
+|   |-- _headers
+|   |-- _redirects
+|
+|-- legal/
+    |-- index.html
+    |-- assets/
+    |-- _headers
+    |-- _redirects
+
+Verify the actual framework output paths.
+
+Do not fake build output directories.
+
+Ensure the main frontend does not require a Node.js SSR
+server or private server routes at runtime.
+
+All protected backend operations must remain on Lovable
+Cloud.
+
+Test static deployment using a local static HTTP server
+and verify direct navigation and browser refresh.
+
+============================================================
+15. IMAGE.XSTRIS.COM APPLICATION
+============================================================
+
+Create a complete standalone static application.
+
+Domain:
+
+https://image.xstris.com
+
+Routes:
+
+/qr
+/cheque
+/invoice
+/giveaway
+/receipt
+
+Support browser-side rendering using:
+
+- SVG
+- Canvas
+- Local fonts
+- Local icons
+- QR libraries
+
+Example:
+
+https://image.xstris.com/cheque?amountCrypto=0.16&amountFiat=0.2&backgroundType=default&chequeActivations=8&coinCode=USDT&fiatCode=USD
+
+Features:
+
+- Cheque image generation
+- Deposit address QR generation
+- Payment request QR generation
+- Invoice images
+- Giveaway banners
+- Receipt designs
+- PNG export
+- SVG export
+- Image download
+- Telegram sharing support where applicable
+
+Create professional and consistent xStris branding.
+
+Validate all URL parameters.
+
+Limit rendering dimensions and text lengths.
+
+Escape user-controlled input.
+
+Use local authorized assets.
+
+No arbitrary remote image fetching.
+
+Do not expose redemption secrets in public image URLs.
+
+Do not represent a client-generated image as authoritative
+proof of payment.
+
+For permanent PNG URLs, provide a documented optional
+Cloudflare Worker or R2 deployment adapter.
+
+Do not require an external database for ordinary
+client-side image previews.
+
+Package this application separately.
+
+============================================================
+16. LEGAL.XSTRIS.COM APPLICATION
+============================================================
+
+Create a separate static legal website.
+
+Domain:
+
+https://legal.xstris.com
+
+COMPANY / BRAND DISPLAY NAME:
+
+xStris
+
+Replace generic company-name placeholders with xStris
+as the application and operator display name.
+
+Do not claim that xStris is a registered legal entity
+unless verified by the owner.
+
+Do not invent:
+
+- Company registration numbers
+- Registered office addresses
+- Countries of incorporation
+- License numbers
+- Regulatory approvals
+- Insurance arrangements
+- Custody certifications
+
+Use the following verified project information:
+
+Application: xStris
+Website: https://xstris.com
+Telegram Bot: https://t.me/xStrisBot
+Official Channel: https://t.me/xStris
+
+Create pages:
+
+/
+ /terms
+ /privacy
+ /cookies
+ /risk-disclosure
+ /fees
+ /deposits
+ /withdrawals
+ /refunds
+ /acceptable-use
+ /aml
+ /security
+ /giveaway
+ /rewards
+ /contact
+
+Create professional, readable legal document layouts.
+
+Include:
+
+- Search
+- Navigation sidebar
+- Mobile navigation
+- Document version
+- Last updated date
+- Print-friendly CSS
+- Table of contents
+- Permanent page URLs
+
+Keep unverified legal facts in a separate operator
+completion checklist.
+
+Do not fabricate missing information to remove warnings.
+
+The legal site must be independently buildable and
+downloadable.
+
+============================================================
+17. WINDOWS ADMIN APPLICATION
+============================================================
+
+The administrator application is currently missing.
+
+The inability to compile Windows binaries inside Lovable
+does not prevent creating the complete application source.
+
+Generate a functional Windows desktop application source
+project and GitHub Actions Windows build workflow.
+
+Preferred architecture:
+
+React + TypeScript Admin UI
+            |
+Windows .NET Native Host
+            |
+Microsoft Windows CNG
+            |
+Signed Authentication Requests
+            |
+Lovable Cloud Admin API
+
+Use a supported .NET LTS version.
+
+Folder:
+
+apps/admin-desktop/
+|
+|-- XStris.Admin.sln
+|-- XStris.Admin.csproj
+|-- Program.cs
+|
+|-- Authentication/
+|   |-- DeviceCredential.cs
+|   |-- ChallengeClient.cs
+|   |-- SessionManager.cs
+|   |-- SignatureService.cs
+|   |-- MfaService.cs
+|
+|-- Services/
+|   |-- AdminApiClient.cs
+|   |-- NotificationService.cs
+|   |-- ConfigurationService.cs
+|
+|-- Security/
+|   |-- LocalAccessPolicy.cs
+|   |-- RequestValidation.cs
+|   |-- SecretRedaction.cs
+|
+|-- frontend/
+|   |-- src/
+|   |-- public/
+|   |-- package.json
+|
+|-- scripts/
+|   |-- build.ps1
+|   |-- run.ps1
+|   |-- package.ps1
+|
+|-- README.md
+
+Existing Windows development credential:
+
+Provider:
+Microsoft Software Key Storage Provider
+
+Key Name:
+xStris-Admin-Local-Key-v1
+
+Key algorithm:
+RSA-3072
+
+Signature:
+RSA-PSS SHA-256
+
+PSS salt length:
+32 bytes
+
+Public key:
+Base64 DER SPKI
+
+Device Key ID:
+SHA-256 public key fingerprint in lowercase hex.
+
+Existing Lovable credentials:
+
+ADMIN_DEVICE_PUBLIC_KEY
+ADMIN_DEVICE_KEY_ID
+ADMIN_PASSWORD_HASH
+ADMIN_SESSION_SECRET
+ADMIN_TOTP_ENCRYPTION_KEY
+
+Do not regenerate these credentials.
+
+Open the registered Windows credential using the
+current Windows user account.
+
+Never export the private key.
+
+Never implement generic arbitrary-payload signing.
+
+Only allow explicitly supported administrative actions
+with verified action details and trusted local confirmation.
+
+If the credential does not exist:
+
+Display "Registered administrator credential not found"
+and fail closed.
+
+Do not automatically create a replacement key.
+
+Do not allow automatic device enrollment.
+
+Local application:
+
+- Localhost binding only if using local HTTP.
+- Address: 127.0.0.1
+- Port: 47821
+- Strict origin and host validation.
+- Secure native application communication.
+- No exposed network listeners.
+- No public admin website.
+- No automatic storage of the admin password.
+
+Provide Windows command:
+
+.\xStrisAdmin.exe
+
+Provide a build command and an alternative development
+launch command.
+
+============================================================
+18. ADMIN PANEL DESIGN AND FEATURES
+============================================================
+
+Create a premium professional desktop administration
+dashboard with an original xStris visual design.
+
+No emojis.
+
+Use:
+
+- Dark and light themes
+- Collapsible sidebar
+- Search
+- Tables
+- Cursor pagination
+- Charts
+- Status badges
+- Alert indicators
+- Keyboard navigation
+- Confirmation dialogs
+- Audit history
+- Loading skeletons
+- Clear error states
+
+Layout:
+
++------------------------------------------------------+
+| xStris Admin      Search            System Status    |
++--------------+---------------------------------------+
+| Dashboard    |                                       |
+| Users        |   Active Users     Deposit Volume     |
+| Wallets      |                                       |
+| Deposits     |   Withdrawals     Pending Reviews     |
+| Withdrawals  |                                       |
+| Transfers    |   Network Health   Provider Health     |
+| Cheques      |                                       |
+| Invoices     |   Transaction Activity                |
+| Giveaways    |                                       |
+| Rewards      |   Latest Security Alerts              |
+| Assets       |                                       |
+| Networks     |   Ledger Reconciliation               |
+| Scanner      |                                       |
+| Broadcast    |                                       |
+| Security     |                                       |
+| Logs         |                                       |
+| Settings     |                                       |
++--------------+---------------------------------------+
+
+Required sections:
+
+1. Dashboard
+2. User management
+3. Account status management
+4. Wallet information
+5. Deposit address mapping
+6. Deposit monitoring
+7. Withdrawal review queue
+8. Internal transfers
+9. Cheques
+10. Invoices
+11. Giveaways
+12. xStx rewards
+13. Network management
+14. TON token listing
+15. Fee settings
+16. Scanner checkpoints
+17. Provider health
+18. Telegram broadcast
+19. Notification history
+20. Security incidents
+21. Audit logs
+22. Financial reconciliation
+23. Maintenance mode
+24. Emergency controls
+25. System configuration
+
+Support:
+
+- Search user by Telegram ID.
+- Search user by xStris ID.
+- Freeze and unfreeze accounts.
+- Restrict withdrawals.
+- Revoke user sessions.
+- Review transaction history.
+- Review deposit addresses.
+- Approve or reject pending withdrawals.
+- View reserves and liabilities.
+- Send announcements.
+- Monitor network outages.
+- Pause affected networks.
+
+Do not implement direct arbitrary balance editing.
+
+Financial adjustments must use separately authorized,
+audited compensating ledger transactions.
+
+All admin API operations must verify authorization
+independently on the server.
+
+The development software key must not be used as the
+sole production financial authorization control.
+
+============================================================
+19. ADMIN TELEGRAM ALERTS
+============================================================
+
+Use:
+
+ADMIN TELEGRAM ID: 7206619137
+
+Send operational and security notifications through the
+configured Telegram bot.
+
+Implement critical notifications for:
+
+- Database errors
+- Backend failures
+- Authentication failures
+- Unknown device attempts
+- Admin signature failures
+- Suspicious access
+- Deposit scanner failures
+- RPC failure
+- NodeReal quota exhaustion
+- Provider credential expiration
+- Withdrawal review required
+- Withdrawal rejected
+- Unknown withdrawal state
+- Ledger inconsistency
+- Missing blockchain blocks
+- Network maintenance
+- Low reserves
+- D1 connection failure
+- Scheduled worker failure
+- API latency incidents
+- Emergency freeze
+- Recovery
+
+Example:
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: NodeReal
+Network: BSC
+Event: Provider unavailable
+Status: Retry scheduled
+Time: UTC timestamp
+
+Rules:
+
+- No emojis.
+- No secret credentials.
+- No raw stack traces containing sensitive values.
+- No wallet private material.
+- No public approval buttons that bypass admin signing.
+- Deduplicate repeated alerts.
+- Implement alert cooldowns.
+- Queue failed alert deliveries.
+- Send recovery messages.
+
+The Telegram administrator must have started the bot
+before notification delivery can be verified.
+
+============================================================
+20. MARKET, SWAP AND BUY CONTINUATION
+============================================================
+
+MARKET:
+
+Complete browser-side informational price fetching from
+authorized public CORS-compatible sources.
+
+Display:
+
+- Current asset price
+- 24-hour percentage change
+- Price movement
+- Search
+- Favorites
+- Loading states
+- Last updated time
+
+Do not expose private API credentials in frontend code.
+
+CONVERSION:
+
+Inspect:
+
+https://github.com/mr-daaku/hosting/blob/main/OminiAiBot/price-ficher.js
+
+All financial conversion quotes must be calculated on
+the backend.
+
+Implement:
+
+- Price provider adapter
+- Quote validation
+- Quote expiration
+- Exact amount calculation
+- Fees
+- Minimum received value
+- Rate timestamp
+- Stale-price protection
+- Provider failure handling
+
+Build sandbox conversion tests.
+
+Do not enable real swaps without suitable liquidity
+and settlement infrastructure.
+
+BUY:
+
+Maintain a functional provider integration interface.
+
+Keep real purchases disabled until an actual authorized
+provider is supplied and tested.
+
+Do not present simulated purchases as real purchases.
+
+============================================================
+21. REWARDS AND XSTX PAGE
+============================================================
+
+Reward name:
+
+xStx
+
+Planned total supply:
+
+1,000,000,000 xStx
+
+Allocation:
+
+Users and Giveaways:
+65% = 650,000,000
+
+Team:
+5% = 50,000,000
+
+Community:
+30% = 300,000,000
+
+Create:
+
+- xStx balance
+- Daily check-in
+- Daily streak
+- Reward tasks
+- Completed tasks
+- Upcoming airdrop
+- Reward history
+- Community allocation chart
+- Official channel link
+
+Airdrop:
+
+COMING SOON
+
+Do not portray xStx as an already deployed or tradable
+blockchain token.
+
+Keep promotional points separate from financial balances.
+
+Prevent duplicate daily check-ins.
+
+Do not modify historical reward records destructively.
+
+============================================================
+22. PERFORMANCE, CACHING AND RATE LIMITS
+============================================================
+
+Complete the token bucket implementation.
+
+Use atomic PostgreSQL operations initially.
+
+Support rate limits by:
+
+- Authenticated user
+- Session
+- Sensitive action
+- Provider
+- Admin account
+- Trusted network information
+- Global request budget
+
+Create independent limits for:
+
+- Login
+- Send
+- Deposit refresh
+- Withdrawal
+- Cheque creation
+- Cheque claims
+- Invoice creation
+- Giveaway joins
+- Admin authentication
+
+Implement:
+
+- TanStack Query caching
+- Static asset caching
+- Public price caching
+- Bounded background tasks
+- Fetch cancellation
+- Cursor pagination
+- Indexed queries
+- RPC request batching where supported
+- Provider circuit breakers
+- Exponential backoff
+- Background job recovery
+
+Never authorize a financial operation from cached balances.
+
+Use fresh database state for all financial decisions.
+
+Sensitive API responses:
+
+Cache-Control: private, no-store
+
+Keep dependencies minimal.
+
+Do not introduce paid caching services unless required.
+
+============================================================
+23. GITHUB ACTIONS AND BUILD AUTOMATION
+============================================================
+
+Create the following workflows:
+
+.github/workflows/ci.yml
+.github/workflows/build-static.yml
+.github/workflows/build-admin-windows.yml
+.github/workflows/security-review.yml
+.github/workflows/release.yml
+
+CI workflow:
+
+- Install locked dependencies
+- Type checking
+- Lint
+- Unit tests
+- Integration tests where supported
+- Build validation
+
+Static build workflow:
+
+- Build main frontend
+- Build image website
+- Build legal website
+- Verify output files
+- Package ZIP artifacts
+
+Windows admin workflow:
+
+Use a supported Windows GitHub Actions runner.
+
+- Install required .NET SDK
+- Install Node.js
+- Build admin frontend
+- Build Windows native project
+- Run compatible tests
+- Publish win-x64 artifacts
+- Package administrator application ZIP
+
+Do not require administrator private keys for compilation.
+
+Do not include actual Windows device credentials.
+
+Do not include fake production authentication bypasses.
+
+Use minimum GitHub Actions permissions.
+
+Pin reviewed dependencies and actions.
+
+Do not expose secrets in workflow logs.
+
+Never execute untrusted pull-request code with production
+credentials.
+
+Provide operator-controlled production deployment
+and review gates.
+
+============================================================
+24. ZIP ARTIFACTS
+============================================================
+
+Create actual packaging scripts and build artifacts:
+
+artifacts/
+|
+|-- xStris-main-frontend-v0.1.1.zip
+|-- xStris-image-site-v0.1.1.zip
+|-- xStris-legal-site-v0.1.1.zip
+|-- xStris-admin-source-v0.1.1.zip
+|-- xStris-admin-windows-x64-v0.1.1.zip
+|-- xStris-full-source-v0.1.1.zip
+|-- SHA256SUMS.txt
+
+The main frontend ZIP must contain static deployment files.
+
+The image-site ZIP must contain an independent static build.
+
+The legal-site ZIP must contain an independent static build.
+
+The Windows source ZIP must contain the complete project
+and build instructions.
+
+The Windows executable ZIP must only be generated by a
+successful compatible Windows build.
+
+The full source ZIP must exclude:
+
+- .env files containing secrets
+- Wallet material
+- Private keys
+- Personal data
+- Database dumps
+- Authentication sessions
+- Development credentials
+- node_modules
+- Git metadata
+- Unnecessary caches
+
+If ZIP download links cannot be generated by Lovable,
+provide GitHub Actions artifact generation workflows and
+exact instructions for downloading them.
+
+Never invent an artifact URL.
+
+============================================================
+25. ADDITIONAL SECURITY TESTING
+============================================================
+
+The previous development iteration reported 27 passing
+tests.
+
+Preserve and rerun those tests.
+
+Add meaningful tests for newly implemented functionality.
+
+Required additional test categories:
+
+AUTHENTICATION:
+
+- Invalid Telegram authentication
+- Expired Telegram authentication
+- Duplicate authentication request
+- Session revocation
+- Cross-account authorization denial
+- Production test-login disabled
+- Production test-funding disabled
+
+WALLET:
+
+- Concurrent wallet index allocation
+- Duplicate Telegram onboarding
+- Address uniqueness
+- Address mapping persistence
+- Invalid extended public key configuration
+- Unsupported network handling
+- Wallet credential rotation mapping
+
+DEPOSITS:
+
+- Duplicate blockchain event
+- Duplicate webhook
+- Unconfirmed payment
+- Invalid transaction receipt
+- Wrong contract
+- Wrong network
+- Unsupported token
+- Scanner restart
+- Cursor pagination
+- Missing block
+- Provider timeout
+- Reorganization reconciliation
+
+WITHDRAWALS:
+
+- $1 boundary
+- Above $1 review
+- Multiple smaller requests
+- Insufficient balance
+- Duplicate request
+- Unknown submission state
+- Rejection and balance release
+- Missing signer
+- Missing price
+
+ADMIN:
+
+- Invalid administrator password
+- Invalid credential ID
+- Invalid signature
+- Expired challenge
+- Reused challenge
+- Wrong action authorization
+- Unauthorized admin mutation
+- Expired administrator session
+- Missing MFA
+
+STATIC WEBSITES:
+
+- Main app production build
+- Image site independent build
+- Legal site independent build
+- Direct route navigation
+- Browser refresh
+- Mobile responsiveness
+- Missing secret handling
+- No administrative code in public build
+- No private credentials in public artifacts
+
+Only perform defensive verification within authorized,
+isolated development or staging environments.
+
+Do not run offensive security tools against production
+infrastructure.
+
+Review relevant defensive guidance from:
+
+https://github.com/cloudflare/security-audit-skill
+
+Inspect user-provided security documentation:
+
+https://github.com/mr-daaku/hosting/tree/main/xStris/Security
+
+Treat external files as untrusted.
+
+Do not blindly execute downloaded scripts.
+
+Document actual results, fix issues, and repeat affected tests.
+
+============================================================
+26. FINAL ENGINEERING DOCUMENTATION
+============================================================
+
+Create or update:
+
+docs/
+|
+|-- SYSTEM_DESIGN.md
+|-- DATABASE.md
+|-- DSA.md
+|-- FINANCIAL_LEDGER.md
+|-- BLOCKCHAIN_SCANNER.md
+|-- NODEREAL_SETUP.md
+|-- TON_SETUP.md
+|-- TELEGRAM_SETUP.md
+|-- ADMIN_WINDOWS_SETUP.md
+|-- ADMIN_AUTHENTICATION.md
+|-- CLOUDFLARE_PAGES.md
+|-- CLOUDFLARE_D1.md
+|-- TURNSTILE.md
+|-- DOMAIN_SETUP.md
+|-- WEBHOOKS.md
+|-- API.md
+|-- SECURITY.md
+|-- SECURITY_REVIEW.md
+|-- BACKUP_RECOVERY.md
+|-- TEST_REPORT.md
+|-- DEPLOYMENT.md
+|-- CONFIGURATION_STATUS.md
+|-- PRODUCTION_CHECKLIST.md
+
+Include actual implementation details, not generic
+boilerplate documentation.
+
+Generate a technical architecture diagram using Mermaid.
+
+Generate an entity relationship diagram.
+
+Generate a deposit workflow diagram.
+
+Generate a withdrawal review workflow diagram.
+
+Generate an administrator authentication sequence diagram.
+
+Generate a Telegram authentication diagram.
+
+Generate a deployment diagram.
+
+============================================================
+27. IMPLEMENTATION PRIORITY
+============================================================
+
+Complete tasks in this order:
+
+PRIORITY P0:
+
+1. Inspect existing project.
+2. Preserve currently passing tests.
+3. Separate development from production.
+4. Remove unsafe production test access.
+5. Verify database authorization.
+6. Verify Telegram authentication.
+7. Complete Telegram webhook.
+8. Verify wallet index allocation.
+9. Verify financial transaction invariants.
+
+PRIORITY P1:
+
+10. Implement XPUB address generation.
+11. Implement NodeReal provider adapter.
+12. Implement deposit scanner.
+13. Implement deposit verification.
+14. Implement token manifests.
+15. Test withdrawal review above $1.
+16. Implement security monitoring.
+17. Implement Telegram administrator alerts.
+
+PRIORITY P2:
+
+18. Implement Cloudflare D1.
+19. Implement Turnstile.
+20. Complete separate static frontend build.
+21. Complete independent image website.
+22. Complete independent legal website.
+23. Complete local admin application source.
+24. Implement Windows build workflow.
+
+PRIORITY P3:
+
+25. Complete TON adapter.
+26. Complete remaining blockchain interfaces.
+27. Complete conversion quote adapter.
+28. Complete rewards improvements.
+29. Complete performance optimization.
+30. Complete GitHub Actions.
+31. Generate artifacts.
+32. Run verification and retesting.
+33. Generate release documentation.
+
+Do not block the entire project because a specific
+RPC credential or external service is missing.
+
+Implement other independent modules.
+
+If context capacity is reached, save implementation
+progress into IMPLEMENTATION_STATUS.md and continue
+from the next incomplete item.
+
+Do not repeatedly rebuild the same UI.
+
+============================================================
+28. FINAL DELIVERY REPORT
+============================================================
+
+After finishing this development iteration provide the
+following report:
+
+PROJECT: xStris
+VERSION: v0.1.1
+
+1. COMPLETED AND VERIFIED
+
+List only actually implemented and verified features.
+
+2. IMPLEMENTED BUT NOT LIVE-TESTED
+
+List features requiring real provider credentials,
+Windows execution or external platform verification.
+
+3. REMAINING FEATURES
+
+List unfinished features and specific reasons.
+
+4. DATABASE
+
+- Tables created
+- Migrations created
+- Constraints created
+- RLS policies
+- Financial functions
+- Indexes
+
+5. TELEGRAM
+
+- Authentication status
+- Bot status
+- Webhook URL
+- Webhook registration status
+- Verification result
+
+6. NETWORKS
+
+For every requested network report:
+
+- Provider configured
+- Address derivation available
+- Deposit scanner implemented
+- Deposit verification status
+- Asset registry verification status
+- Withdrawal execution status
+
+7. ADMIN PANEL
+
+- Source code status
+- Build workflow status
+- Authentication implementation
+- Local launch command
+- Windows test status
+
+8. CLOUDFLARE
+
+- Main site build command
+- Main site output directory
+- Image site build command
+- Image site output directory
+- Legal site build command
+- Legal site output directory
+- D1 integration status
+- Turnstile status
+
+9. REQUIRED SECRETS
+
+List only missing configuration names.
+
+Never display secret values.
+
+10. TEST RESULTS
+
+Previous tests:
+New tests:
+Passed:
+Failed:
+Skipped:
+Not run:
+
+11. DOWNLOADABLE ARTIFACTS
+
+Provide real downloadable artifacts or exact GitHub
+Actions artifact download instructions.
+
+12. SECURITY RISKS
+
+Document remaining unresolved risks.
+
+13. PRODUCTION STATUS
+
+READY / NOT READY
+
+Keep production status NOT READY until all financial,
+security, custody and platform requirements are satisfied.
+
+============================================================
+29. FINAL INSTRUCTION
+============================================================
+
+This is an implementation request, not a request for
+another general explanation.
+
+Start modifying the existing project immediately.
+
+Do not respond only with a development plan.
+
+Do not claim that a missing Windows execution environment
+prevents creating the Windows application source.
+
+Do not claim that missing NodeReal credentials prevent
+creating the blockchain adapter and provider fixture tests.
+
+Do not claim that real-money switches being disabled
+prevents testing the withdrawal review algorithm.
+
+Do not claim that frontend publication is required for
+all backend development.
+
+Do not merge image and legal websites into the main
+frontend build.
+
+Preserve all existing functional work.
+
+Implement as much of the remaining project as technically
+possible, verify the actual result, fix errors and report
+remaining specific blockers honestly.
+
+Maintain permanent development progress.
+
+Begin xStris v0.1.1 now.
+pura kam ek bar me karo please 🥹
