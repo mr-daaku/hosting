@@ -1,0 +1,134 @@
+xStrisBot:
+Welcome to xStris
+
+Your account is ready.
+xStris ID: X747792209
+
+xStris Operational Alert
+
+Severity: CRITICAL
+Service: Admin
+Event: Administrator signature verification failed
+Action: login
+Time: 2026-12-19T17:21:52.995Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Scanner
+Event: Deposit scanner failing
+Error: unavailable
+Status: Retry scheduled
+Network: base
+Time: 2026-12-19T17:21:53.680Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Network
+Event: Network settings changed
+Network: bsc
+enabled: true
+Time: 2026-12-19T17:21:54.744Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Admin
+Event: Failed administrator login
+Time: 2026-12-19T17:21:55.397Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: CRITICAL
+Service: Admin
+Event: Administrator signature verification failed
+Action: login
+Time: 2026-12-19T17:21:56.080Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: WARNING
+Service: Authentication
+Event: Telegram sign-in verification failed
+Reason: BAD_SIGNATURE
+Time: 2026-12-19T17:21:56.742Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Withdrawal
+Event: Manual review required
+Asset: USDT
+Network: BNB Smart Chain
+Sandbox: true
+Reference: WD-01AEAD8874B0
+AmountBaseUnits: 1
+Time: 2026-12-19T17:21:57.853Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: WARNING
+Service: Authentication
+Event: Telegram sign-in verification failed
+Reason: BAD_SIGNATURE
+Time: 2026-12-19T17:21:58.926Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Network
+Event: Network settings changed
+Network: ton
+enabled: true
+Time: 2026-12-19T17:21:59.777Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Admin
+Event: Failed administrator login
+Time: 2026-12-19T17:22:00.603Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Withdrawal
+Event: Manual review required
+Asset: USDT
+Network: BNB Smart Chain
+Sandbox: true
+Reference: WD-562E5A1FEA35
+AmountBaseUnits: 500000000000000000
+Time: 2026-12-19T17:22:01.285Z
+
+Review through your registered local admin application.
+
+xStris Operational Alert
+
+Severity: HIGH
+Service: Configuration
+Event: EMERGENCY_FREEZE set to true
+Time: 2026-12-19T17:22:01.982Z
+
+Review through your registered local admin application.
