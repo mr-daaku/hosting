@@ -1,0 +1,77 @@
+Real deposit/withdrawal enable, swap etc me "invalid response" error aaya. Fix karo.
+
+Aur settings ke claudflare D1 me invalid input error aa raha hai.
+
+Real deposit/withdrawal enable, swap etc me "invalid response" error aaya. Fix karo.
+Aur settings ke claudflare D1 me invalid input error aa raha hai.
+
+Jab user kuch message karta hai to bot late reply deta hai, isliye sirf /start command ka reply de aur koi dusre command ka reply nahi de.
+
+App ke uper ka hissa wo cut/minimise button ke uper chala jata hai, use niche karo. Aur Broadcast message home page me nahi dikhao, aur telegram bot ke chat me jayega. Aur payment pause etc jese message sirf usi page me dikhe jis page se related hoga. Problem: https://i.postimg.cc/sg7GTtYY/IMG-20261222-130817.jpg isme jahan jahan red border ke andar hai usme dhyan do. App me se pahle wala sara datas delete karo sirf defolt deta rakho.
+
+Jab koi page me jata hai user aur hack button ke liye back par click karta hai to nahi hota hai fix karo: https://i.postimg.cc/kXd2Bj3D/IMG-20261222-131154.jpg
+
+Deposit ko rakho received ko hatao, withdrawal ko rakho send hatao. 
+
+i. Deposit: isme top par 2 tab hoga, ek fron chain, dusra X-ID se. Chain me chaunyhoga aur I'd me xStris id hoga.
+
+ii. Withdraw: isme bhi 2 tab hoga, ek chain aur dusra X-ID ka, chain me chain withdrawal hoga, I'd me I'd dalke send hoga. 
+
+Home page me jo abhi send, deposit, withdrawal aur received hai wahan deposit, withdrawal, giveaway aur cheque hoga.
+
+Aur settings hone ke bad bhi ye error aa raha hai : xStris Operational Alert
+
+Severity: HIGH
+Service: Configuration
+Event: MAINTENANCE_MODE set to true
+Time: 2026-12-22T07:48:05.374Z
+
+Review through your registered local admin application.
+
+Fix karo, aur claudflare tunnels que nahi lagaye, lagao please .
+
+xStris task me deposit karne se bhi amount badhe, jese 1$ ka coin bheja to 100 xStx milega. Aur send me bhi same. Aur refer karne se 500 mile aur 100% deposit bonus ka xStris mile.
+
+Coin ke niche jo chain logo hai wo thoda niche ho gaya hai, use uper ko thoda, tum dekh lo.
+
+xStris me Reward history hatao.
+
+App ke koi bhi gajah ke asset me chain nahi do, quki wo app ka balance hoga aur withdrawal ke time chain select Karega.
+
+Home page ke top right me jo profile button hai use :
+
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-circle">
+ <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+ <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+ <path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+ <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
+</svg>
+
+Aur home page ke top left me ho {logo} xStris likha hai use chhota karoke top center me lagao, aur ye minimize aur cut button ke bich me hoga.
+
+Crypto currency ke icon isse lo, jese ye btc ka hai wese hi sabhi ka nikalo: pnpm dlx shadcn@latest add https://i.allsvgicons.com/r/cryptocurrency-color:btc.json
+
+Telegram notifications me sabhi allowed hoga isliye settings/profile se hatao, aur database me bhi save nahi karo. Aur Help and support me description hatao aur usme sirf channel button aur support ka bot username: xStrisSupportBot hoga.
+
+Swap me kuch rule ho, jese same same coin convert nahi, aur fee me 1% fee lage, admin change kar sake, aur withdrawal me fee % me aur digit (0-9) me kar sake aur dono bhi laga sake.
+
+ＤＡＡＫＵ | ＤＥＶＥＬＯＰＥＲ, [22.12.2026 13:53]
+xStris task add maro:
+
+1. Daily check-in
+2. Wallet connect
+3. Mainnet swap
+4. Cross-chain bridge
+5. Token staking
+10. X (Twitter) follow, like, repost
+12. Telegram community join
+13. Governance voting
+14. NFT mint (if eligible)
+15. Official project announcements check
+16. Referral tasks (if available)
+17. On-chain transaction history maintain
+18. Weekly campaign tasks complete
+
+admin panel mujhe bilkul accha nahi lag raha hai, mujhe kuch samajh nahi aa raha hai isliye tum https://github.com/mr-daaku/hosting/blob/main/xStris/adminpanel.md iska help lo.
+
+app ke home page me 2 task do ek connect ton wallet aur dusra connect bsc (env) wallet, dono me 0.01 GRAM ya usdt (display me dena taki use pata chale bot verifaction ke liye kam hi amount liya ja raha hai okey) ka Permit2 signature sign -in ho aur aprove amount defolt 0.01 GRAM / usdt ho aur ise admin change kar sake (admin soch samajh kar karega isliye tum defolt bhi de dena) aur permission admin tab do jisme konse user ko konse address ka aprove diya hai aur verifyed bhi batao. aur secuss hone par user ko welcome bonus 0.05 gram wallet ton connect  aur 0.05 Gram bep 20 wallet ka dena. ye bot se bachne ka tarika hai, aur user tabhi withdraw kar sake jab user ka wallet/account verify karo.
