@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-chain Payment Checkout</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#121b30;--line:#293754;--txt:#eef4ff;--muted:#9aabc6;--blue:#4d8dff;--green:#39c98a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d19,#101a31);color:var(--txt);font:15px/1.5 system-ui,Segoe UI,sans-serif;padding:24px 14px}main{max-width:560px;margin:auto}.card{background:rgba(18,27,48,.96);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0006}h1{font-size:24px;margin:0 0 5px}.sub,.hint{color:var(--muted);font-size:13px}.warning{background:#332819;border:1px solid #72562b;padding:11px;border-radius:10px;color:#ffe1a8;font-size:12px;margin:16px 0}label{display:block;margin:14px 0 6px;font-weight:650}input,select,button{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#0c1426;color:var(--txt);font:inherit}button{background:var(--blue);border:0;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#243653}button:disabled{opacity:.5;cursor:not-allowed}.amountbox{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#0c1426}.big{font-size:25px;font-weight:750;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}pre{white-space:pre-wrap;word-break:break-word;background:#080e1b;padding:12px;border-radius:10px;min-height:70px;color:#c5d6f2;font-size:12px}.hidden{display:none}.tag{display:inline-block;color:#9dc2ff;background:#1a2d4b;padding:3px 8px;border-radius:20px;font-size:11px;margin-top:10px}
+</style>
+</head>
+<body><main><section class="card">
+<h1>Multi-chain Payment Checkout</h1><div class="sub">Ethereum · BNB Smart Chain · TON Mainnet</div>
+<label for="network">Network</label><select id="network"><option value="eth">Ethereum Mainnet</option><option value="bsc">BNB Smart Chain</option><option value="ton">TON Mainnet</option></select>
+<label for="asset">Coin / Token</label><select id="asset"></select>
+<label for="recipient">Recipient wallet address</label><input id="recipient" autocomplete="off" placeholder="Enter your receiving wallet address">
+<label for="amount">Enter Amount</label><input id="amount" inputmode="decimal" type="number" min="0" step="any" placeholder="0.00" value="1">
+<div class="amountbox"><div class="muted">DISPLAY AMOUNT · WILL BE SENT</div><div class="big" id="display">1.00 USDT</div><div class="muted" id="details">Exact amount; token decimals are read from the contract where applicable.</div></div>
+<div id="evmControls"><button id="connectEvm">Connect MetaMask / EVM Wallet</button><button id="payEvm" disabled>Confirm & Send Payment</button></div>
+<div id="tonControls" class="hidden"><button id="connectTon">Connect TON Wallet</button><button id="payTon" disabled>Confirm & Send Payment</button><div class="hint">TON Connect requires a publicly hosted tonconnect-manifest.json. Set its URL in the CONFIG section of this file before use.</div></div>
+<div class="tag" id="networkTag">Ethereum Mainnet</div>
+<label>Activity</label><pre id="log">Ready. Connect your wallet to continue.</pre>
+</section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
+<script type="module">
+import { Address, beginCell, toNano } from 'https://esm.sh/@ton/core@0.59.1';
+import { TonClient } from 'https://esm.sh/@ton/ton@15.1.0';
+
+// CONFIG: host a valid TON Connect manifest and put its HTTPS URL here.
+const TON_MANIFEST_URL = 'https://YOUR-DOMAIN/tonconnect-manifest.json';
+const TON_USDT_MASTER = 'EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs';
+const EVM = {
+  eth:{chainId:1,hex:'0x1',name:'Ethereum Mainnet',rpc:'https://ethereum-rpc.publicnode.com',native:'ETH',tokens:{
+    USDT:{address:'0xdAC17F958D2ee523a2206206994597C13D831ec7'},
+    USDC:{address:'0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'}
+  }},
+  bsc:{chainId:56,hex:'0x38',name:'BNB Smart Chain',rpc:'https://bsc-dataseed.bnbchain.org',native:'BNB',tokens:{
+    USDT:{address:'0x55d398326f99059fF775485246999027B3197955'},
+    USDC:{address:'0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d'}
+  }}
+};
+const ERC20_ABI=['function symbol() view returns(string)','function decimals() view returns(uint8)','function transfer(address to,uint256 value) returns(bool)'];
+const $=id=>document.getElementById(id);const log=s=>$('log').textContent=s;let evmProvider,evmSigner,tonUI,tokenInfo=null;
+const assetSelect=$('asset');
+function options(){assetSelect.innerHTML='';const n=$('network').value;let items=[];if(n==='eth')items=[['ETH','Native ETH'],['USDT','USDT (ERC-20)'],['USDC','USDC (ERC-20)']];else if(n==='bsc')items=[['BNB','Native BNB'],['USDT','USDT (BEP-20 / Binance-Peg)'],['USDC','USDC (BEP-20 / Binance-Peg)']];else items=[['TON','Native TON'],['USDT','USDT (Jetton)']];for(const [v,t] of items){const o=document.createElement('option');o.value=v;o.textContent=t;assetSelect.append(o)}$('networkTag').textContent=n==='ton'?'TON Mainnet':EVM[n].name;$('evmControls').classList.toggle('hidden',n==='ton');$('tonControls').classList.toggle('hidden',n!=='ton');$('connectEvm').disabled=false;$('payEvm').disabled=!evmSigner;$('payTon').disabled=!(tonUI?.connected);refreshDisplay()}
+function amount(){const a=$('amount').value.trim();if(!a||!/^\d+(\.\d*)?$/.test(a)||Number(a)<=0)throw Error('Enter a valid amount greater than zero');return a}
+function refreshDisplay(){let sym=assetSelect.value||'USDT';let a=$('amount').value||'0';$('display').textContent=`${a} ${sym}`;const n=$('network').value;$('details').textContent=n==='ton'?(sym==='TON'?'Native TON · 9 decimals':'TON USDT Jetton · 6 decimals'):(sym===(n==='eth'?'ETH':'BNB')?'Native coin · 18 decimals':'Token decimals will be read from the selected contract.');}
+$('network').onchange=()=>{options();evmSigner=null;evmProvider=null;};assetSelect.onchange=refreshDisplay;$('amount').oninput=refreshDisplay;
+async function connectEvm(){if(!window.ethereum)throw Error('MetaMask or an EVM wallet was not found.');const n=$('network').value;if(n==='ton')return;await window.ethereum.request({method:'eth_requestAccounts'});try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:EVM[n].hex}]})}catch(e){if(e.code===4902)throw Error('Add this network to your wallet, then reconnect.');throw e}evmProvider=new ethers.BrowserProvider(window.ethereum);evmSigner=await evmProvider.getSigner();log(`Connected EVM wallet: ${await evmSigner.getAddress()}`);$('payEvm').disabled=false;}
+async function payEvm(){const n=$('network').value,c=EVM[n],sym=assetSelect.value,to=ethers.getAddress($('recipient').value.trim()),a=amount();if(!evmSigner)throw Error('Connect wallet first.');if(sym===c.native){const tx=await evmSigner.sendTransaction({to,value:ethers.parseEther(a)});log(`Transaction submitted: ${tx.hash}\nWaiting for confirmation...`);await tx.wait();log(`Payment confirmed.\n${tx.hash}`);return}
+const cfg=c.tokens[sym],contract=new ethers.Contract(cfg.address,ERC20_ABI,evmSigner);const [decimals,actualSymbol]=await Promise.all([contract.decimals(),contract.symbol()]);if(actualSymbol.toUpperCase()!==sym)throw Error(`Token symbol mismatch: contract reports ${actualSymbol}`);const value=ethers.parseUnits(a,decimals);const preview=ethers.formatUnits(value,decimals);if(!confirm(`Send ${preview} ${sym}\nNetwork: ${c.name}\nRecipient: ${to}\nToken contract: ${cfg.address}\n\nConfirm only if all details are correct.`))return;const tx=await contract.transfer(to,value);log(`Token transfer submitted: ${tx.hash}\nWaiting for confirmation...`);await tx.wait();log(`Payment confirmed.\n${tx.hash}`)}
+function initTon(){if(!window.TON_CONNECT_UI?.TonConnectUI)throw Error('TON Connect SDK failed to load.');if(TON_MANIFEST_URL.includes('YOUR-DOMAIN'))throw Error('Set TON_MANIFEST_URL to your hosted tonconnect-manifest.json first.');tonUI=new window.TON_CONNECT_UI.TonConnectUI({manifestUrl:TON_MANIFEST_URL});tonUI.onStatusChange(w=>{$('payTon').disabled=!w;log(w?`TON wallet connected: ${w.account.address}`:'TON wallet disconnected')});}
+async function connectTon(){if(!tonUI)initTon();await tonUI.openModal();}
+async function resolveJettonWallet(master,owner){const client=new TonClient({endpoint:'https://toncenter.com/api/v2/jsonRPC'});const result=await client.runMethod(Address.parse(master),'get_wallet_address',[{type:'slice',cell:beginCell().storeAddress(Address.parse(owner)).endCell()}]);return result.stack.readAddress().toString({urlSafe:true,bounceable:true});}
+async function payTon(){if(!tonUI?.connected)throw Error('Connect TON wallet first.');const to=Address.parse($('recipient').value.trim()).toString({urlSafe:true,bounceable:true});const sym=assetSelect.value,a=amount(),account=tonUI.account.address;if(sym==='TON'){const nano=toNano(a).toString();if(!confirm(`Send ${a} TON\nNetwork: TON Mainnet\nRecipient: ${to}\n\nConfirm in your wallet.`))return;const r=await tonUI.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,network:'-239',messages:[{address:to,amount:nano}]});log(`TON transaction submitted. BOC: ${r.boc}`);return}
+const master=Address.parse(TON_USDT_MASTER);const user=Address.parse(account);const jettonWallet=await resolveJettonWallet(master.toString({urlSafe:true,bounceable:true}),user.toString({urlSafe:true,bounceable:true}));const raw=BigInt(a.replace('.','').padEnd(a.includes('.')?a.length-a.indexOf('.')-1+6:6,'0'));if(a.split('.')[1]?.length>6)throw Error('TON USDT supports up to 6 decimal places.');const body=beginCell().storeUint(0x0f8a7ea5,32).storeUint(0,64).storeCoins(raw).storeAddress(to).storeAddress(user).storeBit(0).storeCoins(1).storeBit(0).endCell().toBoc().toString('base64');if(!confirm(`Send ${a} USDT\nNetwork: TON Mainnet\nRecipient: ${to}\nJetton: Tether USDT\n\nThe wallet will also attach TON for network fees. Confirm in your wallet.`))return;const r=await tonUI.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,network:'-239',messages:[{address:jettonWallet,amount:'50000000',payload:body}]});log(`TON USDT transaction submitted. BOC: ${r.boc}`)}
+$('connectEvm').onclick=async()=>{try{await connectEvm()}catch(e){log(`Error: ${e.message}`)}};$('payEvm').onclick=async()=>{try{await payEvm()}catch(e){log(`Error: ${e.shortMessage||e.message}`)}};$('connectTon').onclick=async()=>{try{await connectTon()}catch(e){log(`Error: ${e.message}`)}};$('payTon').onclick=async()=>{try{await payTon()}catch(e){log(`Error: ${e.message}`)}};
+options();
+</script></body></html>
