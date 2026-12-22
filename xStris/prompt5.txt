@@ -1,0 +1,26 @@
+jab admin panel me ENABLE_MAINNET, ENABLE_REAL_DEPOSITS, ENABLE_REAL_SWAPS, ENABLE_REAL_WITHDRAWALS etc me "This switch works only in the production environment. This database is a development database, so real money stays off." ye error aa raha hai fix karo, sayad backend me problem hai, kya ye claudflare me problem hai? agar han to mujhe batao aur bolo kahan se milega.
+
+aur tum pura database dekho aur error logs dekho aur batao kya problem hai, aur nodereal ka base urls yesa hai:
+
+
+Chain	Mainnet Base URL
+BNB / BSC	https://bsc-mainnet.nodereal.io/v1/{API_KEY}
+Ethereum	https://eth-mainnet.nodereal.io/v1/{API_KEY}
+Polygon	https://polygon-mainnet.nodereal.io/v1/{API_KEY}
+opBNB	https://opbnb-mainnet.nodereal.io/v1/{API_KEY}
+Optimism	https://opt-mainnet.nodereal.io/v1/{API_KEY}
+Base	https://open-platform.nodereal.io/{API_KEY}/base/
+Arbitrum	https://open-platform.nodereal.io/{API_KEY}/arbitrum/
+Arbitrum Nitro	https://open-platform.nodereal.io/{API_KEY}/arbitrum-nitro/
+Avalanche C-Chain	https://open-platform.nodereal.io/{API_KEY}/avalanche-c/
+https://open-platform.nodereal.io/{API_KEY}/solana/
+
+aur jo bhi bacha hua hai wo sab admin panel me set karunga, aur app me real deposit aur read withdraw enable karo, withdraw me abhi sirf gram aur bep 20 usdt aur usdc rakho. aur url https://xstris.lovable.app/ hai base app ka, par main https://xstris.com hai.
+
+admin panel se Transactions hatao. aur users me koi load na ho jab tak ki admin kisi user ko search na kare, aur demo users ko hatao.
+
+welcome message bilkul accha nahi lag raha hai, isliye tum welcome image genrate karo aur lagao aur text me bold name etc lagao jisse accha lage.
+
+jab user ton wallet connect karta hai to thik se connect ho jata hai par jab bep 20 karne jata hai to https://i.postimg.cc/y69x9WRn/IMG-20261222-171214.jpg ye error aata hai fix karo.
+note: wallet verify karne ke liye 0.01 GRAM ka send kare aur wahi me ek signature ho jitna admin set kiya hoga amount usdt aur gram ka, aur ye open ka option nahi hai admin panel me pura banao, aur kya tum .exe bana sakte ho? agar han to wahi me admin panel app banake diya karo jisse me jyada kam na karna pade, pura app aur admin panel test karo aur accha se banao. please tum ek owner ke hisab se socho aur banao pura app accha se aur accha se design karo.
+most: bro jab app open karta hun to page pahle jesa hi uper hota hai, par jab me kisi coin page par jata hun fir back aata hun to thik ho jata hai fix karo please. aur koi kam karna ho claudflare me d1 ko admin settings hai use dekh lena.
