@@ -1,4 +1,4 @@
-most: coding/text model ko GPT-6.3 Astra karo.
+most: Chatbot (ya jo bhi AI feature hai) mein openai/gpt-6.3-astra model use karo (coding/text model ko GPT-6.3 Astra karo.)
 
 admin panel jab run karta hun "Admin interface files are missing. Run scripts/build.ps1." ye error aata hai fix karo please. aur ton connect wallet par click karne par 0.2 secound ke liye open hota hai aur fir automatic close ho jata hai, aur bep 20 me to old wala hi hai fix karo please.
 
