@@ -1,0 +1,5 @@
+most: coding/text model ko GPT-6.3 Astra karo.
+
+admin panel jab run karta hun "Admin interface files are missing. Run scripts/build.ps1." ye error aata hai fix karo please. aur ton connect wallet par click karne par 0.2 secound ke liye open hota hai aur fir automatic close ho jata hai, aur bep 20 me to old wala hi hai fix karo please.
+
+note: pahle ka sara prompts dekho aur banao, banane ke bad test karo aur error aane par fix karo. aur jab me sirf prompt{n}.txt dun to tum https://github.com/mr-daaku/hosting/blob/main/xStris/prompt{n}.txt samajhna okey. pahle jo jo mene bola kuch change nahi hua hai, tum pura internet par search karo aur solution lo wahan se aur sara kam karo har bar ek me, ye rule save kar lo.
