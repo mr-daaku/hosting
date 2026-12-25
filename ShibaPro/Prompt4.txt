@@ -1,0 +1,31 @@
+OG image me (withdrawal/deposit) sirf image dikhe na ki text bhi.
+
+Text problem: https://i.postimg.cc/dVpSSq0H/IMG-20261225-232830.png
+
+App me bot account, fake account, DDos attacks, script use karke unlimited withdrawal, unlimited request etc problem aur hacking ko jese activity hone se bachane ke liye system design karo aur https://github.com/cloudflare/security-audit-skill skill ka use karo aur audit karo aur kahin bhi weak point mile to use pura fix karo aur fix ke bad fir test karo.
+
+Aur jab user multiple accounts use karega to pahle wala account ko kuch nahi hoga na hi freeze hoga na hi kuch hoga, lakin jo dusre account hoga wo freeze hoga.
+
+Aur jab user daily reward claim kare to user ko adgram ka ads dikhaye jiska block id 67978 hai. Aur help ke liye https://docs.adsgram.ai/publisher/reward-interstitial-integration ka use karo. Aur jab user withdrawal kare tab bhi ye ads dikhaye, aur jab user app use kare har 45 secund me ads automatic aa jaye (frentent se taki backend bussy na ho).
+
+Jab user Withdrawal kare to fir se withdrawal karne ke liye user ko 1 ghanta wait karna pade aur agar pichle wala withdrawal pending ho tab bhi user Withdrawal na kar paye.
+
+Aur jab user /start command dalta hai to usme sirf welcome message aur button aata hai usme image nahi aata, fix karo. Aur same problem jab user share button par click karke share karne jata hai to bhi images nahi aata hai fix karo.
+
+App me jo message aata hai top par twisted (sayad bolten hai) use thoda niche karo aur beautiful sa message me banao.
+
+App me refer link https://t.me/ShibaProBot/app?startapp={id} yesa karo aur open app ka url https://t.me/ShibaProBot/app karo.
+
+Aur manual deposit me sirf tx hash dalun (dono chain me) aur automatic konsa coin/token deposit hua hai wo catch kar le aur already creadit hue ko ignore kar de.
+
+Jab user home page ke top left side ke app icon par long press karta hai to user ko app ka url dikha deta hai, fix karo jisse nahi dikhe URLs.
+
+Note: ek deposit/withdrawal multiple deposit na ho ya kisi dusre user ko na mile, bot account ban etc lagao. 
+
+Jab koi new user aaye to pahle humen hai ya nahi confirm kare, backend user ko welcome message bheje, agar chala jaye message to verify nahi to user ko bole bot ko start karne jisme url bhi de de aur fir try kare agar fir na jaye to fir start karne bole ye 6 bar karne par user ban ho jaye.
+
+Aur link me date aur time bhi hoga isliye https://shibpro.lovable.app/me?amount=5000&coin=SHIB&tx=0x700b7a2355dd7ba9e45bf4ba4197f447a4a4b32f3d127104e9a662cf0346fdd1&date=2026-12-26T19%3A30%3A00%2B05%3A30 yesa image banega. Isme date utc time aur sab kuch hai.
+
+Aur ye url se banega jo database me kabhi save nahi hoga, aur url me amount date tx hash link etc kuch bhi change karne par image me Change ho.
+
+most: tum internet par sare hack hone ka tarika aur kamjori search karo, aur wahi sab kuch apne app me test karo aur kahin bhi kamjori ya hack hone ka chance mile to wo fix karo aur fir scan karo, aur jahan input hota hai jese amount, link etc jese kam sabhi ko valid hone par hi aage Jane de nahi to SQL injection laga sakta hai aur system par attack ya hack ya hijack kar sakta hai isliye please master security lagao.
