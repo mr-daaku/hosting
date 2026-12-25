@@ -1,3 +1,7 @@
+note: src/hooks/use-mobile.tsx(4,35): error TS2686: {link}
+
+yese error aane par tum sirf : ke bad wala yani link ya text ko dekhoge, dusra kuch ignore kar doge.
+
 # MASTER PROMPT: Telegram Mini App "Refer & Task, Earn SHIB INU"
 
 Build this complete app using Lovable Cloud (database, server/edge functions, secrets, scheduled jobs). Build all phases in section 14. Do not leave placeholders, mock data or "coming soon" screens. UI language: English. Mobile-first, Telegram theme aware, dark by default.
