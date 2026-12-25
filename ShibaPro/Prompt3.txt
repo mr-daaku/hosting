@@ -1,0 +1,31 @@
+Ab ye update karna hai: Морозов:
+Bro lovable yani tumhara badge bich me aa gaya hai, isliye tum css me 200px left me karo code:
+
+#lovable-badge {
+  left: -200px !important;
+  right: auto !important;
+}
+
+Problem: https://i.postimg.cc/CK6hBpPq/file-000000005308921187cd35abc807d9db.png
+
+Isse page me koi farak nahi padna chahiye aur page wese hi rahe.
+
+Jab koi page open karta hun jese admin panel, deposit etc jese page to usme mujhe back button nahi dikhta hai aur na hi telegram ke back button kam karta hai isliye tum telegram mini app ke back button bhi kam kare yesa banao. Aur jab kuch page me karta hun to kuch kuch page me navigation hide ho jata hai, isliye ye fix karo.
+
+Jab user share button par click kare to telegram bot token se ek accha ui banega jisme text (bold emojis jese accha text) aur ek image (jo tum create karo) aur ek open app ka button.
+
+Aur /start command ke reply me bhi accha texts do aur welcome image aur open app ka button do.
+
+Deposit aur withdrawal jese message me accha text do bold emojis aur ek button do jisme transection link hoga. Withdraw aur deposit jese me Open Graph (OG) Image banega aur link yesa hoga aur ye koi image nahi ye preview banega jo lisk se banega.
+
+https://shibpro.lovable.app/me?amount={Amount}&coin={Coin}&tx={TxHash}
+
+Aur image https://i.postimg.cc/T2jP0FpD/file-000000009ff89211966fba43d2fdfeb1.png download karo aur set karo, aur isme jahan jahan (amount, coin aur tx hash) khali hai wahan wahan set ho link ke hisab se aur banane ke bad verify karo. Aur same deposit ke liye bhi banao. Aur message me ye link add kar do par link kisi test me nahi aaye aur OG image dikhe usi me.
+
+Refer me multiple accounts refer count na ho, aur account ban na ho par withdrawal allowed na ho jab tak ki admin allow na kare.
+
+Aur database me new table save hone par old wala delete ho jaye aur ye pahle tum test karo fir lagao taki koi error na aaye.
+
+Aur home page me jo Balance card hai usme shib balance me {amount} hai sirf wahan "{amount} SHIBA INU" ho.
+
+App logo: https://i.postimg.cc/Y2d5tzPP/logo.webp
