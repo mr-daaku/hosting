@@ -1,0 +1,3 @@
+app me ye alert que aa raha hai? kya koi bot account se login kar raha hai ya attack kar raha hai, logs dekho fix karo please, aur security scan karo aur sare problems ko fix karo.
+
+app jab open ho to claudflare tunnes se verify ho, mene CLAUDFLARE_SITE_ID aur CLAUDFLARE_SITE_KEY dal diya hai tum lagao.
