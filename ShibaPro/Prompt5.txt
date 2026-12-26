@@ -1,0 +1,3 @@
+deposit system ko pahle jesa karo, tx hash se deposit confirm nahi hoga wo sirf QR + address (ton chain me memory) hoga aur check button. tx hash mene admin panel ke manual deposit me bola tha fix kro.
+
+withdraw post channel me jab withdrawal post hoga to usme tx hash link ke sath ek aur button jayega open app ka jisme open app ka link hoga.
